@@ -26,12 +26,6 @@
 
   <div class="scroll-progress" aria-hidden="true"><span id="scrollBar"></span></div>
 
-  <div class="bg-decor" aria-hidden="true">
-    <div class="bg-decor__grid"></div>
-    <div class="bg-decor__glow bg-decor__glow--amber"></div>
-    <div class="bg-decor__glow bg-decor__glow--cyan"></div>
-  </div>
-
   <!-- ============================== HEADER ============================== -->
   <header class="header" id="header">
     <div class="container header__inner">
@@ -39,17 +33,17 @@
         <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true">
           <defs>
             <linearGradient id="brandGrad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#ffd27d"/><stop offset=".5" stop-color="#ffb347"/><stop offset="1" stop-color="#ff7a2f"/>
+              <stop offset="0" stop-color="#ffc987"/><stop offset="1" stop-color="#ffb454"/>
             </linearGradient>
           </defs>
-          <rect width="40" height="40" rx="11" fill="#0e1726" stroke="rgba(255,255,255,.14)"/>
+          <rect width="40" height="40" rx="11" fill="#141922" stroke="rgba(255,255,255,.12)"/>
           <rect x="7.5" y="9.5" width="10.5" height="6.5" rx="2.1" fill="url(#brandGrad)"/>
-          <rect x="7.5" y="18" width="10.5" height="6.5" rx="2.1" fill="#5fd4f3"/>
-          <rect x="7.5" y="26.5" width="10.5" height="4.2" rx="2" fill="rgba(255,255,255,.28)"/>
+          <rect x="7.5" y="18" width="10.5" height="6.5" rx="2.1" fill="#9ac4db"/>
+          <rect x="7.5" y="26.5" width="10.5" height="4.2" rx="2" fill="rgba(255,255,255,.24)"/>
           <rect x="22" y="9.5" width="10.5" height="6.5" rx="2.1" fill="url(#brandGrad)"/>
-          <rect x="22" y="18" width="4.8" height="6.5" rx="2" fill="#5fd4f3"/>
-          <circle cx="29.7" cy="21.25" r="2.9" fill="#ffb347"/>
-          <rect x="22" y="26.5" width="10.5" height="4.2" rx="2" fill="rgba(255,255,255,.28)"/>
+          <rect x="22" y="18" width="4.8" height="6.5" rx="2" fill="#9ac4db"/>
+          <circle cx="29.7" cy="21.25" r="2.9" fill="#ffb454"/>
+          <rect x="22" y="26.5" width="10.5" height="4.2" rx="2" fill="rgba(255,255,255,.24)"/>
         </svg>
         <span class="brand__text">
           <strong>Roope Harju</strong>
@@ -104,17 +98,13 @@
               Tutustu projekteihin
               <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
-            <a class="btn btn--ghost btn--lg" href="#cornepsp">
-              <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="4.5" width="6.6" height="3.4" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="2" y="9" width="6.6" height="3.4" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="2" y="13.5" width="6.6" height="2.2" rx="1" fill="currentColor" opacity=".55"/><rect x="11.4" y="4.5" width="6.6" height="3.4" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="11.4" y="9" width="3.2" height="3.4" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="15.9" cy="10.7" r="1.7" fill="currentColor"/><rect x="11.4" y="13.5" width="6.6" height="2.2" rx="1" fill="currentColor" opacity=".55"/></svg>
-              CornePSP
-            </a>
+            <a class="btn btn--ghost btn--lg" href="#cornepsp">CornePSP</a>
           </div>
           <p class="hero__now" data-reveal style="--d:.24s"><span class="pulse-dot" aria-hidden="true"></span><span><span class="mono">Nyt</span> CornePSP v2 — OLED-tilanäyttö ja ruuviton press-fit-kotelo</span></p>
         </div>
 
         <div class="hero__visual" data-reveal style="--d:.2s">
           <div class="kb-stage">
-            <div class="kb-stage__glow" aria-hidden="true"></div>
             <div class="kb-window" id="heroWindow">
               <div class="kb-window__bar">
                 <span class="kb-window__dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -137,23 +127,8 @@
                 </span>
               </div>
             </div>
-            <div class="float-chip float-chip--a" aria-hidden="true">
-              <span class="float-chip__ic">
-                <svg viewBox="0 0 20 20"><rect x="5" y="5" width="10" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 2.5v2M12 2.5v2M8 15.5v2M12 15.5v2M2.5 8h2M2.5 12h2M15.5 8h2M15.5 12h2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-              </span>
-              <span><strong>2 × nice!nano v2</strong><small>nRF52840 · BLE</small></span>
-            </div>
-            <div class="float-chip float-chip--b" aria-hidden="true">
-              <span class="float-chip__ic">
-                <svg viewBox="0 0 20 20"><circle cx="10" cy="8" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="8" r="1.4" fill="currentColor"/><path d="M4 16.5c1.5-1.6 3.6-2.4 6-2.4s4.5.8 6 2.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-              </span>
-              <span><strong>PSP-1000-tatti</strong><small>SAADC → osoitin &amp; rullaus</small></span>
-            </div>
           </div>
         </div>
-      </div>
-      <div class="hero__scroll">
-        <a class="scroll-cue" href="#profiili" aria-label="Selaa profiiliin"><span>Selaa</span><i aria-hidden="true"></i></a>
       </div>
     </section>
 
@@ -170,7 +145,6 @@
 
           <aside class="facts" data-reveal style="--d:.1s" aria-label="Lyhyesti">
             <div class="facts__bar">
-              <span class="kb-window__dots" aria-hidden="true"><i></i><i></i><i></i></span>
               <span class="facts__file">roope.json</span>
             </div>
             <dl class="facts__list">
@@ -199,7 +173,7 @@
         </div>
 
         <div class="focus-grid">
-          <article class="focus-card focus-card--amber" data-reveal>
+          <article class="focus-card" data-reveal>
             <span class="focus-card__icon" aria-hidden="true">
               <svg viewBox="0 0 20 20"><path d="M7 6l-4 4 4 4M13 6l4 4-4 4M11.2 4.5l-2.4 11" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </span>
@@ -209,7 +183,7 @@
             <p class="focus-card__tools">HTML · CSS · JavaScript · Java · C · Qt</p>
           </article>
 
-          <article class="focus-card focus-card--cyan" data-reveal style="--d:.08s">
+          <article class="focus-card" data-reveal style="--d:.08s">
             <span class="focus-card__icon" aria-hidden="true">
               <svg viewBox="0 0 20 20"><rect x="5" y="5" width="10" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 2.5v2M12 2.5v2M8 15.5v2M12 15.5v2M2.5 8h2M2.5 12h2M15.5 8h2M15.5 12h2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
             </span>
@@ -219,7 +193,7 @@
             <p class="focus-card__tools">ZMK · Zephyr · C · Arduino · LVGL · BLE</p>
           </article>
 
-          <article class="focus-card focus-card--violet" data-reveal style="--d:.16s">
+          <article class="focus-card" data-reveal style="--d:.16s">
             <span class="focus-card__icon" aria-hidden="true">
               <svg viewBox="0 0 20 20"><path d="M10 2.5l6.5 3.6v7.8L10 17.5l-6.5-3.6V6.1L10 2.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M3.7 6.2L10 9.8l6.3-3.6M10 9.8v7.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
             </span>
@@ -243,13 +217,13 @@
 
         <div class="filter-bar" role="group" aria-label="Suodata projektit kategorian mukaan" data-reveal>
           <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">
-            <span class="filter-btn__dot filter-btn__dot--all" aria-hidden="true"></span>Kaikki<span class="filter-btn__count">4</span>
+            Kaikki<span class="filter-btn__count">4</span>
           </button>
           <button class="filter-btn" type="button" data-filter="hardware" aria-pressed="false">
-            <span class="filter-btn__dot filter-btn__dot--hw" aria-hidden="true"></span>Lähellä rautaa<span class="filter-btn__count">2</span>
+            Lähellä rautaa<span class="filter-btn__count">2</span>
           </button>
           <button class="filter-btn" type="button" data-filter="software" aria-pressed="false">
-            <span class="filter-btn__dot filter-btn__dot--sw" aria-hidden="true"></span>Pelkkää ohjelmistoa<span class="filter-btn__count">2</span>
+            Pelkkää ohjelmistoa<span class="filter-btn__count">2</span>
           </button>
         </div>
 
@@ -268,13 +242,9 @@
             <article class="proj-card" data-reveal>
               <div class="proj-card__media media--render">
                 <img src="assets/img/corne-solid.png" alt="CornePSP v2 -näppäimistön kaksi puoliskoa edestä: 49 kytkintä, OLED-ikkunat ja PSP-tatti oikealla." loading="lazy" width="1287" height="469">
-                <div class="media__badges">
-                  <span class="badge badge--amber">Kärkiprojekti</span>
-                  <span class="badge badge--ghost">v2 · 2026</span>
-                </div>
               </div>
               <div class="proj-card__body">
-                <span class="proj-card__kind">Langaton split-näppäimistö &amp; ZMK-firmware</span>
+                <span class="proj-card__kind">Kärkiprojekti · Langaton split-näppäimistö &amp; ZMK-firmware</span>
                 <h3 class="proj-card__title">CornePSP</h3>
                 <p class="proj-card__text">49 näppäimen itsesuunniteltu ortolineaarinen näppäimistö: kaksi nice!nano v2 -ohjainta, oma ZMK-shield, PSP-1000-analogitatti hiirenä ja rullaimena, OLED-tilanäyttö sekä ruuviton snap-fit-kotelo.</p>
                 <div class="proj-card__stats">
@@ -303,78 +273,74 @@
                 <svg class="speden-art" viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Kaavio Speden Peli -laitteesta: Arduino-ohjain, neljä lediä, LCD-näyttö, 7-segmenttinäyttö ja summeri.">
                   <defs>
                     <linearGradient id="spBoard" x1="0" y1="0" x2="1" y2="1">
-                      <stop offset="0" stop-color="#15949e"/><stop offset="1" stop-color="#0a4d5b"/>
+                      <stop offset="0" stop-color="#2c3849"/><stop offset="1" stop-color="#1b2431"/>
                     </linearGradient>
                     <radialGradient id="spGlowA" cx="50%" cy="50%" r="50%">
-                      <stop offset="0" stop-color="#ffb347" stop-opacity=".7"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/>
+                      <stop offset="0" stop-color="#ffb454" stop-opacity=".38"/><stop offset="1" stop-color="#ffb454" stop-opacity="0"/>
                     </radialGradient>
                     <radialGradient id="spGlowC" cx="50%" cy="50%" r="50%">
-                      <stop offset="0" stop-color="#5fd4f3" stop-opacity=".6"/><stop offset="1" stop-color="#5fd4f3" stop-opacity="0"/>
+                      <stop offset="0" stop-color="#9ac4db" stop-opacity=".34"/><stop offset="1" stop-color="#9ac4db" stop-opacity="0"/>
                     </radialGradient>
                   </defs>
-                  <g stroke="rgba(255,255,255,.04)" stroke-width="1">
-                    <path d="M0 80H640M0 160H640M0 240H640M0 320H640M106 0V400M212 0V400M318 0V400M424 0V400M530 0V400"/>
-                  </g>
                   <!-- piirilevyjen jäljet -->
-                  <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2">
-                    <path d="M290 150H326V80H356" stroke="rgba(95,212,243,.55)"/>
-                    <path d="M290 168H338V122H356" stroke="rgba(95,212,243,.32)"/>
-                    <path d="M290 218H384" stroke="rgba(255,179,71,.6)"/>
-                    <path d="M290 234H336V318H356" stroke="rgba(255,179,71,.38)"/>
-                    <path d="M290 250H318V318H512" stroke="rgba(255,255,255,.16)"/>
-                    <circle cx="356" cy="80" r="3.2" fill="rgba(95,212,243,.85)"/>
-                    <circle cx="356" cy="318" r="3.2" fill="rgba(255,179,71,.8)"/>
+                  <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+                    <path d="M290 150H326V80H356" stroke="rgba(154,196,219,.5)"/>
+                    <path d="M290 168H338V122H356" stroke="rgba(154,196,219,.26)"/>
+                    <path d="M290 218H384" stroke="rgba(255,180,84,.5)"/>
+                    <path d="M290 234H336V318H356" stroke="rgba(255,180,84,.3)"/>
+                    <path d="M290 250H318V318H512" stroke="rgba(255,255,255,.13)"/>
+                    <circle cx="356" cy="80" r="3" fill="rgba(154,196,219,.75)"/>
+                    <circle cx="356" cy="318" r="3" fill="rgba(255,180,84,.7)"/>
                   </g>
                   <!-- MCU-kortti -->
                   <g>
-                    <rect x="46" y="112" width="248" height="180" rx="16" fill="#050b13" opacity=".55"/>
-                    <rect x="42" y="106" width="248" height="180" rx="16" fill="url(#spBoard)" stroke="rgba(255,255,255,.28)" stroke-width="1.5"/>
-                    <g fill="#0a1a26" stroke="rgba(255,255,255,.14)" stroke-width="1">
+                    <rect x="46" y="112" width="248" height="180" rx="16" fill="#05080d" opacity=".45"/>
+                    <rect x="42" y="106" width="248" height="180" rx="16" fill="url(#spBoard)" stroke="rgba(255,255,255,.2)" stroke-width="1.4"/>
+                    <g fill="#0e141d" stroke="rgba(255,255,255,.1)" stroke-width="1">
                       <rect x="70" y="97" width="190" height="18" rx="4"/>
                       <rect x="70" y="277" width="190" height="18" rx="4"/>
                     </g>
-                    <g fill="#d9b36c">
+                    <g fill="#9b8f76">
                       <circle cx="82" cy="106" r="2.4"/><circle cx="98" cy="106" r="2.4"/><circle cx="114" cy="106" r="2.4"/><circle cx="130" cy="106" r="2.4"/><circle cx="146" cy="106" r="2.4"/><circle cx="162" cy="106" r="2.4"/><circle cx="178" cy="106" r="2.4"/><circle cx="194" cy="106" r="2.4"/><circle cx="210" cy="106" r="2.4"/><circle cx="226" cy="106" r="2.4"/><circle cx="242" cy="106" r="2.4"/>
                       <circle cx="82" cy="286" r="2.4"/><circle cx="98" cy="286" r="2.4"/><circle cx="114" cy="286" r="2.4"/><circle cx="130" cy="286" r="2.4"/><circle cx="146" cy="286" r="2.4"/><circle cx="162" cy="286" r="2.4"/><circle cx="178" cy="286" r="2.4"/><circle cx="194" cy="286" r="2.4"/><circle cx="210" cy="286" r="2.4"/><circle cx="226" cy="286" r="2.4"/><circle cx="242" cy="286" r="2.4"/>
                     </g>
-                    <g stroke="rgba(255,255,255,.3)" stroke-width="2.2" stroke-linecap="round">
+                    <g stroke="rgba(255,255,255,.22)" stroke-width="2.2" stroke-linecap="round">
                       <path d="M124 176h8M124 188h8M124 200h8M124 212h8M124 224h8"/>
                       <path d="M210 176h8M210 188h8M210 200h8M210 212h8M210 224h8"/>
                     </g>
-                    <rect x="132" y="164" width="78" height="72" rx="8" fill="#0a1c2b" stroke="rgba(255,255,255,.22)" stroke-width="1.4"/>
-                    <circle cx="142" cy="174" r="2.6" fill="rgba(255,255,255,.22)"/>
+                    <rect x="132" y="164" width="78" height="72" rx="8" fill="#141c27" stroke="rgba(255,255,255,.2)" stroke-width="1.4"/>
+                    <circle cx="142" cy="174" r="2.4" fill="rgba(255,255,255,.2)"/>
                     <text x="171" y="205" text-anchor="middle" class="sp-txt">MCU</text>
-                    <rect x="58" y="146" width="28" height="16" rx="3.5" fill="#0a1c2b" stroke="rgba(255,255,255,.18)"/>
-                    <circle cx="72" cy="234" r="9" fill="#0a1c2b" stroke="rgba(255,255,255,.2)"/>
-                    <circle cx="98" cy="234" r="6" fill="#0a1c2b" stroke="rgba(255,255,255,.2)"/>
-                    <circle cx="246" cy="140" r="4" fill="#ffb347"/>
+                    <rect x="58" y="146" width="28" height="16" rx="3.5" fill="#141c27" stroke="rgba(255,255,255,.16)"/>
+                    <circle cx="72" cy="234" r="9" fill="#141c27" stroke="rgba(255,255,255,.16)"/>
+                    <circle cx="98" cy="234" r="6" fill="#141c27" stroke="rgba(255,255,255,.16)"/>
+                    <circle cx="246" cy="140" r="3.5" fill="#ffb454"/>
                     <text x="58" y="264" class="sp-txt sp-txt--tiny">RYHMÄ 18</text>
                   </g>
                   <!-- LCD -->
                   <text x="358" y="40" class="sp-txt sp-txt--label">LCD 16×2 · I²C</text>
-                  <rect x="358" y="50" width="228" height="108" rx="12" fill="#0b1a2a" stroke="rgba(255,255,255,.18)" stroke-width="1.4"/>
-                  <rect x="372" y="63" width="200" height="70" rx="6" fill="#0d4658" stroke="rgba(95,212,243,.38)" stroke-width="1"/>
+                  <rect x="358" y="50" width="228" height="108" rx="12" fill="#121821" stroke="rgba(255,255,255,.14)" stroke-width="1.4"/>
+                  <rect x="372" y="63" width="200" height="70" rx="6" fill="#17242e" stroke="rgba(154,196,219,.28)" stroke-width="1"/>
                   <text x="386" y="92" class="sp-txt sp-txt--lcd">SPEDEN PELI</text>
                   <text x="386" y="116" class="sp-txt sp-txt--lcd">PISTEET 042</text>
-                  <g fill="#d9b36c">
+                  <g fill="#9b8f76">
                     <circle cx="382" cy="148" r="2.4"/><circle cx="406" cy="148" r="2.4"/><circle cx="430" cy="148" r="2.4"/><circle cx="454" cy="148" r="2.4"/><circle cx="478" cy="148" r="2.4"/><circle cx="502" cy="148" r="2.4"/><circle cx="526" cy="148" r="2.4"/><circle cx="550" cy="148" r="2.4"/><circle cx="570" cy="148" r="2.4"/>
                   </g>
                   <!-- LEDit -->
                   <text x="358" y="186" class="sp-txt sp-txt--label">4 × LED</text>
-                  <path d="M372 220H522" stroke="rgba(255,255,255,.16)" stroke-width="1.5" stroke-dasharray="2 6"/>
-                  <circle cx="384" cy="220" r="32" fill="url(#spGlowA)"/>
-                  <circle cx="426" cy="220" r="32" fill="url(#spGlowC)"/>
-                  <circle cx="468" cy="220" r="32" fill="url(#spGlowA)"/>
-                  <circle cx="510" cy="220" r="32" fill="url(#spGlowC)"/>
-                  <circle cx="384" cy="220" r="9" fill="#ffb347" stroke="rgba(255,255,255,.55)" stroke-width="1.2"/>
-                  <circle cx="426" cy="220" r="9" fill="#5fd4f3" stroke="rgba(255,255,255,.55)" stroke-width="1.2"/>
-                  <circle cx="468" cy="220" r="9" fill="#ffb347" stroke="rgba(255,255,255,.55)" stroke-width="1.2"/>
-                  <circle cx="510" cy="220" r="9" fill="#5fd4f3" stroke="rgba(255,255,255,.55)" stroke-width="1.2"/>
+                  <path d="M372 220H522" stroke="rgba(255,255,255,.12)" stroke-width="1.5" stroke-dasharray="2 6"/>
+                  <circle cx="384" cy="220" r="28" fill="url(#spGlowA)"/>
+                  <circle cx="426" cy="220" r="28" fill="url(#spGlowC)"/>
+                  <circle cx="468" cy="220" r="28" fill="url(#spGlowA)"/>
+                  <circle cx="510" cy="220" r="28" fill="url(#spGlowC)"/>
+                  <circle cx="384" cy="220" r="8.5" fill="#ffb454" stroke="rgba(255,255,255,.4)" stroke-width="1"/>
+                  <circle cx="426" cy="220" r="8.5" fill="#9ac4db" stroke="rgba(255,255,255,.4)" stroke-width="1"/>
+                  <circle cx="468" cy="220" r="8.5" fill="#ffb454" stroke="rgba(255,255,255,.4)" stroke-width="1"/>
+                  <circle cx="510" cy="220" r="8.5" fill="#9ac4db" stroke="rgba(255,255,255,.4)" stroke-width="1"/>
                   <!-- 7-segmentti -->
                   <text x="358" y="272" class="sp-txt sp-txt--label">7-SEGMENTTI</text>
-                  <circle cx="418" cy="316" r="46" fill="url(#spGlowA)" opacity=".55"/>
-                  <rect x="358" y="280" width="122" height="84" rx="10" fill="#0b111a" stroke="rgba(255,255,255,.18)" stroke-width="1.4"/>
-                  <g fill="#ffb347">
+                  <rect x="358" y="280" width="122" height="84" rx="10" fill="#0f141c" stroke="rgba(255,255,255,.14)" stroke-width="1.4"/>
+                  <g fill="#ffb454">
                     <g transform="translate(376,291) scale(0.8)">
                       <rect x="8" y="0" width="28" height="6" rx="3"/><rect x="0" y="7" width="6" height="26" rx="3"/><rect x="38" y="7" width="6" height="26" rx="3"/><rect x="8" y="35" width="28" height="6" rx="3"/><rect x="0" y="43" width="6" height="26" rx="3"/><rect x="38" y="43" width="6" height="26" rx="3"/><rect x="8" y="71" width="28" height="6" rx="3"/>
                     </g>
@@ -384,10 +350,10 @@
                   </g>
                   <!-- summeri -->
                   <text x="500" y="272" class="sp-txt sp-txt--label">SUMMERI</text>
-                  <circle cx="540" cy="322" r="27" fill="#111c2d" stroke="rgba(255,255,255,.24)" stroke-width="1.5"/>
-                  <circle cx="540" cy="322" r="17" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="1.5"/>
-                  <circle cx="540" cy="322" r="6" fill="#0a111c" stroke="rgba(255,255,255,.22)"/>
-                  <g fill="none" stroke="#5fd4f3" stroke-width="2" stroke-linecap="round" opacity=".7">
+                  <circle cx="540" cy="322" r="27" fill="#141b25" stroke="rgba(255,255,255,.2)" stroke-width="1.4"/>
+                  <circle cx="540" cy="322" r="17" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="1.4"/>
+                  <circle cx="540" cy="322" r="6" fill="#0e131b" stroke="rgba(255,255,255,.18)"/>
+                  <g fill="none" stroke="#9ac4db" stroke-width="2" stroke-linecap="round" opacity=".55">
                     <path d="M576 308c7 8 7 20 0 28"/>
                     <path d="M586 300c12 13 12 31 0 44"/>
                   </g>
@@ -442,7 +408,7 @@
                 <h3 class="proj-card__title">Kaari &amp; Akseli</h3>
                 <p class="proj-card__text">Yksisivuinen yrityssivusto kuvitteelliselle suomalaiselle insinööritoimistolle. Oma design-järjestelmä, responsiivinen asettelu, animoitu hero, hiukkastausta, parallaksi, projektimodaalit ja kaksi interaktiivista simulaatiota: siltakuormitus ja vaihteisto.</p>
                 <ul class="proj-card__bullets">
-                  <li>Täysin käsin koodattu: HTML, CSS ja JavaScript – ei frameworkkeja eikä JavaScript-kirjastoja.</li>
+                  <li>Toteutettu HTML:llä, CSS:llä ja JavaScriptillä – ei erillisiä JavaScript-kirjastoja.</li>
                   <li>Saavutettavuus mukana: skip-link, näppäimistönavigointi ja reduced-motion-tuki.</li>
                 </ul>
                 <div class="proj-card__tags">
@@ -503,13 +469,10 @@
     <section class="section" id="cornepsp">
       <div class="container">
         <div class="showcase" data-reveal>
-          <div class="showcase__glow showcase__glow--a" aria-hidden="true"></div>
-          <div class="showcase__glow showcase__glow--b" aria-hidden="true"></div>
-
           <div class="showcase__head">
             <div>
               <p class="kicker kicker--inside">03 — Kärkiprojekti</p>
-              <h2 class="section-title">49 näppäintä, yksi tatti,<br>nolla ruuvia.</h2>
+              <h2 class="section-title">49 näppäintä, yksi tatti, <br>nolla ruuvia.</h2>
             </div>
             <p class="section-lead">CornePSP on itsesuunniteltu langaton split-näppäimistö, joka yhdistää kaksi nice!nano v2 -ohjainta, oman ZMK-shieldin ja PSP-1000-analogitatin. Kotelo on parametrinen OpenSCAD-malli – ja koko laite snapsahtaa kasaan ilman ruuveja.</p>
           </div>
@@ -613,18 +576,10 @@
             </div>
 
             <div class="km-tabs" role="tablist" aria-label="CornePSP:n kerrokset">
-              <button class="km-tab is-active" type="button" role="tab" id="tab-base" data-layer="base" aria-selected="true" aria-controls="kmPanel" tabindex="0">
-                <strong>BASE</strong><span>Peruskerros</span>
-              </button>
-              <button class="km-tab" type="button" role="tab" id="tab-alt" data-layer="alt" aria-selected="false" aria-controls="kmPanel" tabindex="-1">
-                <strong>ALT</strong><span>Symbolit</span>
-              </button>
-              <button class="km-tab" type="button" role="tab" id="tab-altplus" data-layer="altplus" aria-selected="false" aria-controls="kmPanel" tabindex="-1">
-                <strong>ALT+</strong><span>Shift-symbolit</span>
-              </button>
-              <button class="km-tab" type="button" role="tab" id="tab-nav" data-layer="nav" aria-selected="false" aria-controls="kmPanel" tabindex="-1">
-                <strong>NAV</strong><span>Navigointi &amp; yhteys</span>
-              </button>
+              <button class="km-tab is-active" type="button" role="tab" id="tab-base" data-layer="base" aria-selected="true" aria-controls="kmPanel" tabindex="0">BASE</button>
+              <button class="km-tab" type="button" role="tab" id="tab-alt" data-layer="alt" aria-selected="false" aria-controls="kmPanel" tabindex="-1">ALT</button>
+              <button class="km-tab" type="button" role="tab" id="tab-altplus" data-layer="altplus" aria-selected="false" aria-controls="kmPanel" tabindex="-1">ALT+</button>
+              <button class="km-tab" type="button" role="tab" id="tab-nav" data-layer="nav" aria-selected="false" aria-controls="kmPanel" tabindex="-1">NAV</button>
             </div>
 
             <div class="keymap__stage" id="kmPanel" role="tabpanel" aria-labelledby="tab-base">
@@ -678,7 +633,7 @@
         </div>
 
         <div class="skills-grid">
-          <article class="skill-card skill-card--amber" data-reveal>
+          <article class="skill-card" data-reveal>
             <div class="skill-card__head">
               <span class="skill-card__icon" aria-hidden="true">
                 <svg viewBox="0 0 20 20"><path d="M7 6l-4 4 4 4M13 6l4 4-4 4M11.2 4.5l-2.4 11" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -690,7 +645,7 @@
             </div>
           </article>
 
-          <article class="skill-card skill-card--cyan" data-reveal style="--d:.06s">
+          <article class="skill-card" data-reveal style="--d:.06s">
             <div class="skill-card__head">
               <span class="skill-card__icon" aria-hidden="true">
                 <svg viewBox="0 0 20 20"><rect x="5" y="5" width="10" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 2.5v2M12 2.5v2M8 15.5v2M12 15.5v2M2.5 8h2M2.5 12h2M15.5 8h2M15.5 12h2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
@@ -702,7 +657,7 @@
             </div>
           </article>
 
-          <article class="skill-card skill-card--violet" data-reveal style="--d:.12s">
+          <article class="skill-card" data-reveal style="--d:.12s">
             <div class="skill-card__head">
               <span class="skill-card__icon" aria-hidden="true">
                 <svg viewBox="0 0 20 20"><path d="M3.5 5.5a2 2 0 0 1 2-2h3l1.6 1.8h4.4a2 2 0 0 1 2 2v7.2a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2v-9z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
@@ -714,7 +669,7 @@
             </div>
           </article>
 
-          <article class="skill-card skill-card--green" data-reveal style="--d:.18s">
+          <article class="skill-card" data-reveal style="--d:.18s">
             <div class="skill-card__head">
               <span class="skill-card__icon" aria-hidden="true">
                 <svg viewBox="0 0 20 20"><path d="M10 2.5l6.5 3.6v7.8L10 17.5l-6.5-3.6V6.1L10 2.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M3.7 6.2L10 9.8l6.3-3.6M10 9.8v7.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
@@ -733,8 +688,7 @@
     <section class="section section--contact" id="yhteystiedot">
       <div class="container">
         <div class="contact-panel" data-reveal>
-          <div class="contact-panel__glow" aria-hidden="true"></div>
-          <p class="kicker kicker--center">05 — Yhteystiedot</p>
+          <p class="kicker">05 — Yhteystiedot</p>
           <h2 class="section-title">Laitetaan jotain hienoa toimimaan.</h2>
           <p class="section-lead">Onko mielessä projekti, yhteistyö tai pelkkä hyvä kysymys? Laita viestiä – mielelläni kuulen siitä.</p>
           <div class="contact-actions">
@@ -763,14 +717,14 @@
     <div class="container footer__inner">
       <div class="footer__brand">
         <svg class="brand__mark brand__mark--sm" viewBox="0 0 40 40" aria-hidden="true">
-          <rect width="40" height="40" rx="11" fill="#0e1726" stroke="rgba(255,255,255,.14)"/>
-          <rect x="7.5" y="9.5" width="10.5" height="6.5" rx="2.1" fill="#ffb347"/>
-          <rect x="7.5" y="18" width="10.5" height="6.5" rx="2.1" fill="#5fd4f3"/>
-          <rect x="7.5" y="26.5" width="10.5" height="4.2" rx="2" fill="rgba(255,255,255,.28)"/>
-          <rect x="22" y="9.5" width="10.5" height="6.5" rx="2.1" fill="#ffb347"/>
-          <rect x="22" y="18" width="4.8" height="6.5" rx="2" fill="#5fd4f3"/>
-          <circle cx="29.7" cy="21.25" r="2.9" fill="#ffb347"/>
-          <rect x="22" y="26.5" width="10.5" height="4.2" rx="2" fill="rgba(255,255,255,.28)"/>
+          <rect width="40" height="40" rx="11" fill="#141922" stroke="rgba(255,255,255,.12)"/>
+          <rect x="7.5" y="9.5" width="10.5" height="6.5" rx="2.1" fill="#ffb454"/>
+          <rect x="7.5" y="18" width="10.5" height="6.5" rx="2.1" fill="#9ac4db"/>
+          <rect x="7.5" y="26.5" width="10.5" height="4.2" rx="2" fill="rgba(255,255,255,.24)"/>
+          <rect x="22" y="9.5" width="10.5" height="6.5" rx="2.1" fill="#ffb454"/>
+          <rect x="22" y="18" width="4.8" height="6.5" rx="2" fill="#9ac4db"/>
+          <circle cx="29.7" cy="21.25" r="2.9" fill="#ffb454"/>
+          <rect x="22" y="26.5" width="10.5" height="4.2" rx="2" fill="rgba(255,255,255,.24)"/>
         </svg>
         <span>© <span id="year">2026</span> Roope Harju · p0vdev</span>
       </div>
@@ -781,7 +735,6 @@
         <a href="#osaaminen">Osaaminen</a>
         <a href="https://github.com/p0vdev" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
       </nav>
-      <p class="footer__note">Käsin koodattu HTML:llä, CSS:llä ja JavaScriptillä.</p>
     </div>
   </footer>
 

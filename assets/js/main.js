@@ -331,8 +331,7 @@
       var p = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
       scrollBar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
     }
-    var headerH = parseInt(window.getComputedStyle(root).getPropertyValue('--header-h'), 10) || 72;
-    var probe = y + headerH + 140;
+    var probe = y + Math.max(180, window.innerHeight * 0.45);
     var active = '';
     navSections.forEach(function (sec) {
       if (sec.offsetTop <= probe) active = sec.id;

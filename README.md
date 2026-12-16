@@ -3,7 +3,7 @@
 Verkkosivu: **[p0vdev.github.io](https://p0vdev.github.io)**  
 Lähdekoodi: [github.com/p0vdev/p0vdev.github.io](https://github.com/p0vdev/p0vdev.github.io)
 
-Oma verkkoportfolio ja CV Roope Harjulle (p0vdev). Sivu on koodattu käsin HTML:llä, CSS:llä ja JavaScriptillä – ei frameworkkeja, ei build-vaihetta eikä JavaScript-riippuvuuksia.
+Oma verkkoportfolio ja CV Roope Harjulle (p0vdev). Sivu on toteutettu HTML:llä, CSS:llä ja JavaScriptillä – ei frameworkkeja, ei build-vaihetta eikä JavaScript-riippuvuuksia.
 
 ## Mitä sivulla on
 
@@ -31,7 +31,7 @@ Vanhat osoitteet `/projektit.html` ja `/ota_yhteytta.html` ohjaavat etusivun vas
 ├── projektit.html                 # Uudelleenohjaus → index.html#projektit
 ├── ota_yhteytta.html              # Uudelleenohjaus → index.html#yhteystiedot
 ├── assets/
-│   ├── css/style.css              # Teema, komponentit, responsiivisuus, animaatiot
+│   ├── css/style.css              # Minimalistinen teema, komponentit, responsiivisuus, animaatiot
 │   ├── js/main.js                 # Navigaatio, keymap-renderöijä, suodatin, galleria, lightbox, kopiointi
 │   └── img/
 │       ├── favicon.svg            # Split-näppäimistön logo
