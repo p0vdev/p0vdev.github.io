@@ -1,8 +1,8 @@
 /* ==========================================================================
    Roope Harju — p0vdev.github.io
    Vanilla-JavaScript: navigaatio, scroll-palkki, paljastusanimaatiot,
-   CornePSP-keymapin SVG-piirto, projektisuodatin, galleria/lightbox ja
-   sähköpostin kopiointi. Ei riippuvuuksia.
+   CornePSP-keymapin SVG-piirto, projektisuodatin, galleria/lightbox,
+   sähköpostin kopiointi ja vastuslaskuri. Ei riippuvuuksia.
    ========================================================================== */
 (function () {
   'use strict';
@@ -601,7 +601,332 @@
   }
 
   /* ======================================================================
-     8. Alatunnisteen vuosi
+     8. Vastuslaskuri: värikoodeista ohmiarvoksi (4, 5 ja 6 raitaa)
+     ====================================================================== */
+  (function initResistorCalculator() {
+    var tool = $('#resCalculator');
+    if (!tool) return;
+
+    var COLORS = {
+      black:  { name: 'Musta',     hex: '#171513', digit: 0,    mult: 1,    mark: '× 1',    tol: null,  temp: 250 },
+      brown:  { name: 'Ruskea',    hex: '#80502f', digit: 1,    mult: 10,   mark: '× 10',   tol: 1,     temp: 100 },
+      red:    { name: 'Punainen',  hex: '#cf4038', digit: 2,    mult: 100,  mark: '× 10²',  tol: 2,     temp: 50 },
+      orange: { name: 'Oranssi',   hex: '#e68433', digit: 3,    mult: 1e3,  mark: '× 10³',  tol: null,  temp: 15 },
+      yellow: { name: 'Keltainen', hex: '#ebc94a', digit: 4,    mult: 1e4,  mark: '× 10⁴',  tol: null,  temp: 25 },
+      green:  { name: 'Vihreä',    hex: '#3f9f66', digit: 5,    mult: 1e5,  mark: '× 10⁵',  tol: 0.5,   temp: 20 },
+      blue:   { name: 'Sininen',   hex: '#427fd4', digit: 6,    mult: 1e6,  mark: '× 10⁶',  tol: 0.25,  temp: 10 },
+      violet: { name: 'Violetti',  hex: '#9161ce', digit: 7,    mult: 1e7,  mark: '× 10⁷',  tol: 0.1,   temp: 5 },
+      grey:   { name: 'Harmaa',    hex: '#96938d', digit: 8,    mult: 1e8,  mark: '× 10⁸',  tol: 0.05,  temp: 1 },
+      white:  { name: 'Valkoinen', hex: '#f5f0e6', digit: 9,    mult: 1e9,  mark: '× 10⁹',  tol: null,  temp: null },
+      gold:   { name: 'Kulta',     hex: '#cfa64e', digit: null, mult: 0.1,  mark: '× 0,1',  tol: 5,     temp: null },
+      silver: { name: 'Hopea',     hex: '#bcc0c6', digit: null, mult: 0.01, mark: '× 0,01', tol: 10,    temp: null }
+    };
+
+    var DIGIT_FIRST = ['brown', 'red', 'orange', 'yellow', 'green', 'blue', 'violet', 'grey', 'white'];
+    var DIGIT_ALL = ['black'].concat(DIGIT_FIRST);
+    var MULT_COLORS = ['black', 'brown', 'red', 'orange', 'yellow', 'green', 'blue', 'violet', 'grey', 'white', 'gold', 'silver'];
+    var TOL_COLORS = ['brown', 'red', 'green', 'blue', 'violet', 'grey', 'gold', 'silver'];
+    var TEMP_COLORS = ['black', 'brown', 'red', 'orange', 'yellow', 'green', 'blue', 'violet', 'grey'];
+
+    var R_FIRST = { type: 'digit', label: '1. raita', colors: DIGIT_FIRST };
+    var R_DIGIT2 = { type: 'digit', label: '2. raita', colors: DIGIT_ALL };
+    var R_DIGIT3 = { type: 'digit', label: '3. raita', colors: DIGIT_ALL };
+    var R_MULT = { type: 'mult', label: 'Kerroin', colors: MULT_COLORS };
+    var R_TOL = { type: 'tol', label: 'Toleranssi', colors: TOL_COLORS };
+    var R_TEMP = { type: 'temp', label: 'Lämpötilakerroin', colors: TEMP_COLORS };
+
+    var BAND_ROLES = {
+      4: [R_FIRST, R_DIGIT2, R_MULT, R_TOL],
+      5: [R_FIRST, R_DIGIT2, R_DIGIT3, R_MULT, R_TOL],
+      6: [R_FIRST, R_DIGIT2, R_DIGIT3, R_MULT, R_TOL, R_TEMP]
+    };
+
+    /* Raidat SVG-koordinaateissa (runko x 118–602, y 40–180). */
+    var LAYOUTS = {
+      4: { centers: [200, 272, 344, 520], width: 32, hit: 68 },
+      5: { centers: [186, 250, 314, 378, 528], width: 28, hit: 60 },
+      6: { centers: [176, 232, 288, 344, 482, 538], width: 24, hit: 52 }
+    };
+
+    /* Oletukset: 4,7 kΩ ±5 % (4 raitaa), 1 kΩ ±1 % (5 raitaa), 1 kΩ ±1 % 100 ppm/K (6 raitaa). */
+    var picks = {
+      4: ['yellow', 'violet', 'red', 'gold'],
+      5: ['brown', 'black', 'black', 'brown', 'brown'],
+      6: ['brown', 'black', 'black', 'brown', 'brown', 'brown']
+    };
+
+    function trimZero(str) {
+      if (str.indexOf('.') >= 0) str = str.replace(/0+$/, '').replace(/\.$/, '');
+      return str.replace('.', ',');
+    }
+
+    function fiNum(n) {
+      return String(n).replace('.', ',');
+    }
+
+    function unitFor(value) {
+      if (value >= 1e9) return { f: 1e9, u: 'GΩ' };
+      if (value >= 1e6) return { f: 1e6, u: 'MΩ' };
+      if (value >= 1e3) return { f: 1e3, u: 'kΩ' };
+      return { f: 1, u: 'Ω' };
+    }
+
+    function formatOhm(value) {
+      var unit = unitFor(value);
+      return trimZero((value / unit.f).toFixed(4)) + ' ' + unit.u;
+    }
+
+    function formatRange(low, high) {
+      var unit = unitFor(high);
+      return trimZero((low / unit.f).toFixed(4)) + ' – ' + trimZero((high / unit.f).toFixed(4)) + ' ' + unit.u;
+    }
+
+    function roleValue(role, key) {
+      var c = COLORS[key];
+      if (role.type === 'digit') return String(c.digit);
+      if (role.type === 'mult') return c.mark;
+      if (role.type === 'tol') return '±' + fiNum(c.tol) + ' %';
+      return c.temp + ' ppm/K';
+    }
+
+    function calculate(count, cols) {
+      var digitCount = count === 4 ? 2 : 3;
+      var digits = '';
+      var i;
+      for (i = 0; i < digitCount; i++) digits += String(COLORS[cols[i]].digit);
+      var multColor = COLORS[cols[digitCount]];
+      var tolColor = COLORS[cols[digitCount + 1]];
+      var value = parseInt(digits, 10) * multColor.mult;
+      var tol = tolColor.tol;
+      var result = {
+        value: value,
+        digits: digits,
+        multMark: multColor.mark,
+        tolText: '±' + fiNum(tol) + ' %',
+        tolName: tolColor.name.toLowerCase(),
+        low: value * (1 - tol / 100),
+        high: value * (1 + tol / 100),
+        temp: null,
+        tempName: ''
+      };
+      if (count === 6) {
+        var tempColor = COLORS[cols[5]];
+        result.temp = tempColor.temp;
+        result.tempName = tempColor.name.toLowerCase();
+      }
+      result.formula = digits + ' ' + result.multMark + ' Ω = ' + formatOhm(value);
+      return result;
+    }
+
+    function resistorSVG(count, cols) {
+      var layout = LAYOUTS[count];
+      var roles = BAND_ROLES[count];
+      var bandRects = '';
+      var hitRects = '';
+
+      cols.forEach(function (key, idx) {
+        var c = COLORS[key];
+        var x = layout.centers[idx] - layout.width / 2;
+        bandRects += '<rect x="' + x + '" y="40" width="' + layout.width + '" height="140" fill="' + c.hex + '"/>';
+        var nextKey = roles[idx].colors[(roles[idx].colors.indexOf(key) + 1) % roles[idx].colors.length];
+        var hx = layout.centers[idx] - layout.hit / 2;
+        var label = roles[idx].label + ': ' + c.name.toLowerCase() + '. Vaihda väriin ' + COLORS[nextKey].name.toLowerCase() + '.';
+        hitRects += '<g class="res-band" role="button" tabindex="0" data-band="' + idx + '" aria-label="' + esc(label) + '">' +
+          '<rect class="res-band__hit" x="' + hx + '" y="22" width="' + layout.hit + '" height="176" rx="8"/>' +
+          '</g>';
+      });
+
+      return '<svg class="res-svg" viewBox="0 0 720 220" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Vastuksen kuva, ' + count + ' väriraitaa. Valitse värit alta tai napsauta raidetta.">' +
+        '<defs>' +
+          '<linearGradient id="resBodyGrad" x1="0" y1="0" x2="0" y2="1">' +
+            '<stop offset="0" stop-color="#efe7d8"/><stop offset=".36" stop-color="#d9ccb7"/><stop offset=".7" stop-color="#b9aa92"/><stop offset="1" stop-color="#8c7d68"/>' +
+          '</linearGradient>' +
+          '<linearGradient id="resShade" x1="0" y1="0" x2="0" y2="1">' +
+            '<stop offset="0" stop-color="#fff" stop-opacity=".42"/><stop offset=".16" stop-color="#fff" stop-opacity=".1"/><stop offset=".46" stop-color="#000" stop-opacity="0"/><stop offset=".78" stop-color="#000" stop-opacity=".14"/><stop offset="1" stop-color="#000" stop-opacity=".46"/>' +
+          '</linearGradient>' +
+          '<linearGradient id="resEdge" x1="0" y1="0" x2="1" y2="0">' +
+            '<stop offset="0" stop-color="#000" stop-opacity=".36"/><stop offset=".09" stop-color="#000" stop-opacity="0"/><stop offset=".91" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".36"/>' +
+          '</linearGradient>' +
+          '<linearGradient id="resLeadGrad" x1="0" y1="0" x2="0" y2="1">' +
+            '<stop offset="0" stop-color="#9a6038"/><stop offset=".32" stop-color="#e5aa7c"/><stop offset=".62" stop-color="#c98658"/><stop offset="1" stop-color="#7a4a2b"/>' +
+          '</linearGradient>' +
+          '<clipPath id="resClip"><rect x="118" y="40" width="484" height="140" rx="68"/></clipPath>' +
+        '</defs>' +
+        '<g class="res-svg__device">' +
+          '<rect x="6" y="105.5" width="122" height="9" rx="4.5" fill="url(#resLeadGrad)"/>' +
+          '<rect x="592" y="105.5" width="122" height="9" rx="4.5" fill="url(#resLeadGrad)"/>' +
+          '<rect x="118" y="40" width="484" height="140" rx="68" fill="url(#resBodyGrad)"/>' +
+          '<g clip-path="url(#resClip)">' +
+            bandRects +
+            '<rect x="118" y="40" width="484" height="140" fill="url(#resShade)"/>' +
+            '<rect x="118" y="40" width="484" height="140" fill="url(#resEdge)"/>' +
+          '</g>' +
+          '<rect x="118" y="40" width="484" height="140" rx="68" fill="none" stroke="#1c1611" stroke-opacity=".4" stroke-width="1.2"/>' +
+        '</g>' +
+        '<g class="res-svg__hits">' + hitRects + '</g>' +
+      '</svg>';
+    }
+
+    var tabs = $$('.res-tab', tool);
+    var panel = $('#resPanel', tool);
+    var figure = $('#resFigure', tool);
+    var controls = $('#resControls', tool);
+    var valEl = $('#resValue', tool);
+    var subEl = $('#resSub', tool);
+    var rangeEl = $('#resRange', tool);
+    var tempRow = $('#resTempRow', tool);
+    var tempEl = $('#resTemp', tool);
+    var formulaEl = $('#resFormula', tool);
+    var statusEl = $('#resStatus', tool);
+    var current = 4;
+    var popTimer = null;
+
+    function popValue() {
+      if (reduceMotion || !valEl) return;
+      valEl.classList.remove('is-pop');
+      void valEl.offsetWidth;
+      valEl.classList.add('is-pop');
+      if (popTimer) window.clearTimeout(popTimer);
+      popTimer = window.setTimeout(function () { valEl.classList.remove('is-pop'); }, 340);
+    }
+
+    function buildControls(count) {
+      var roles = BAND_ROLES[count];
+      controls.setAttribute('data-bands', String(count));
+      controls.innerHTML = roles.map(function (role, idx) {
+        var options = role.colors.map(function (key) {
+          return '<option value="' + key + '">' + esc(COLORS[key].name) + '</option>';
+        }).join('');
+        return '<div class="res-field">' +
+            '<div class="res-field__top">' +
+              '<label class="res-field__label" for="resBand' + idx + '">' + esc(role.label) + '</label>' +
+              '<span class="res-field__val" id="resBandVal' + idx + '"></span>' +
+            '</div>' +
+            '<div class="res-pick">' +
+              '<span class="res-pick__dot" id="resBandDot' + idx + '" aria-hidden="true"></span>' +
+              '<select id="resBand' + idx + '" data-band="' + idx + '">' + options + '</select>' +
+              '<svg class="res-pick__chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+            '</div>' +
+          '</div>';
+      }).join('');
+
+      roles.forEach(function (role, idx) {
+        var sel = $('#resBand' + idx, controls);
+        sel.value = picks[count][idx];
+        sel.addEventListener('change', function () {
+          picks[count][idx] = sel.value;
+          update();
+          popValue();
+        });
+      });
+    }
+
+    function update() {
+      var count = current;
+      var cols = picks[count];
+      var roles = BAND_ROLES[count];
+      var calc = calculate(count, cols);
+
+      figure.innerHTML = resistorSVG(count, cols);
+
+      roles.forEach(function (role, idx) {
+        var sel = $('#resBand' + idx, controls);
+        var dot = $('#resBandDot' + idx, controls);
+        var val = $('#resBandVal' + idx, controls);
+        if (sel) sel.value = cols[idx];
+        if (dot) dot.style.background = COLORS[cols[idx]].hex;
+        if (val) val.textContent = roleValue(role, cols[idx]);
+      });
+
+      valEl.textContent = formatOhm(calc.value);
+      subEl.textContent = calc.tolText + ' · ' + calc.tolName;
+      rangeEl.textContent = formatRange(calc.low, calc.high);
+      tempRow.hidden = count !== 6;
+      if (count === 6) tempEl.textContent = calc.temp + ' ppm/K · ' + calc.tempName;
+      formulaEl.textContent = calc.formula;
+      if (statusEl) {
+        statusEl.textContent = 'Tulos: ' + formatOhm(calc.value) + ' ' + calc.tolText +
+          ', sallittu vaihteluväli ' + formatRange(calc.low, calc.high) +
+          (count === 6 ? ', lämpötilakerroin ' + calc.temp + ' ppm/K' : '') + '.';
+      }
+    }
+
+    function cycleBand(idx) {
+      var count = current;
+      var role = BAND_ROLES[count][idx];
+      if (!role) return;
+      var cols = picks[count];
+      var pos = role.colors.indexOf(cols[idx]);
+      cols[idx] = role.colors[(pos + 1) % role.colors.length];
+      update();
+      popValue();
+      var again = figure.querySelector('.res-band[data-band="' + idx + '"]');
+      if (again && again.focus) {
+        try { again.focus({ preventScroll: true }); } catch (err) { again.focus(); }
+      }
+    }
+
+    function findBand(target) {
+      var el = target;
+      while (el && el !== figure) {
+        if (el.getAttribute && el.getAttribute('data-band') !== null && el.classList && el.classList.contains('res-band')) return el;
+        el = el.parentNode;
+      }
+      return null;
+    }
+
+    figure.addEventListener('click', function (e) {
+      var band = findBand(e.target);
+      if (!band) return;
+      cycleBand(parseInt(band.getAttribute('data-band'), 10));
+    });
+
+    figure.addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter' && e.key !== ' ' && e.key !== 'Spacebar') return;
+      var band = findBand(e.target);
+      if (!band) return;
+      e.preventDefault();
+      cycleBand(parseInt(band.getAttribute('data-band'), 10));
+    });
+
+    function setMode(count, silent) {
+      var n = parseInt(count, 10);
+      if (!BAND_ROLES[n]) n = 4;
+      current = n;
+      tabs.forEach(function (tab) {
+        var on = tab.getAttribute('data-bands') === String(n);
+        tab.classList.toggle('is-active', on);
+        tab.setAttribute('aria-selected', on ? 'true' : 'false');
+        tab.tabIndex = on ? 0 : -1;
+        if (on && panel) panel.setAttribute('aria-labelledby', tab.id);
+      });
+      buildControls(n);
+      update();
+      if (!silent) popValue();
+    }
+
+    tabs.forEach(function (tab, idx) {
+      tab.addEventListener('click', function () {
+        setMode(tab.getAttribute('data-bands'));
+      });
+      tab.addEventListener('keydown', function (e) {
+        var next = null;
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = (idx + 1) % tabs.length;
+        else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = (idx - 1 + tabs.length) % tabs.length;
+        else if (e.key === 'Home') next = 0;
+        else if (e.key === 'End') next = tabs.length - 1;
+        if (next === null) return;
+        e.preventDefault();
+        tabs[next].focus();
+        setMode(tabs[next].getAttribute('data-bands'));
+      });
+    });
+
+    setMode(4, true);
+  })();
+
+  /* ======================================================================
+     9. Alatunnisteen vuosi
      ====================================================================== */
   var yearEl = $('#year');
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());

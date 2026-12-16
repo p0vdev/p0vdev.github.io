@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Roope Harju — CV &amp; portfolio | p0vdev</title>
-  <meta name="description" content="Roope Harjun (p0vdev) CV ja portfolio: verkkosivuja, pelimodeja ja sulautettua ohjelmistoa – mukana oma CornePSP-näppäimistö ZMK-firmwarella, nice!nano v2:lla ja PSP-tatilla.">
+  <meta name="description" content="Roope Harjun (p0vdev) CV ja portfolio: verkkosivuja, työkaluja ja sulautettua ohjelmistoa – mukana oma CornePSP-näppäimistö ZMK-firmwarella, nice!nano v2:lla ja PSP-tatilla.">
   <meta name="author" content="Roope Harju">
   <meta name="theme-color" content="#171513">
   <meta property="og:title" content="Roope Harju — CV &amp; portfolio">
-  <meta property="og:description" content="Verkkosivuja, pelimodeja ja sulautettua ohjelmistoa. Kärkiprojektina oma langaton CornePSP-näppäimistö ZMK-firmwarella.">
+  <meta property="og:description" content="Verkkosivuja, työkaluja ja sulautettua ohjelmistoa. Kärkiprojektina oma langaton CornePSP-näppäimistö ZMK-firmwarella.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://p0vdev.github.io/">
   <meta property="og:image" content="https://p0vdev.github.io/assets/img/corne-eye.png">
@@ -51,6 +51,7 @@
         <a href="#projektit" data-nav="projektit">Projektit</a>
         <a href="#cornepsp" data-nav="cornepsp">CornePSP</a>
         <a href="#osaaminen" data-nav="osaaminen">Osaaminen</a>
+        <a href="#laskuri" data-nav="laskuri">Vastuslaskuri</a>
       </nav>
 
       <div class="header__actions">
@@ -69,6 +70,7 @@
       <a href="#projektit">Projektit <span aria-hidden="true">→</span></a>
       <a href="#cornepsp">CornePSP <span aria-hidden="true">→</span></a>
       <a href="#osaaminen">Osaaminen <span aria-hidden="true">→</span></a>
+      <a href="#laskuri">Vastuslaskuri <span aria-hidden="true">→</span></a>
       <a href="#yhteystiedot">Yhteystiedot <span aria-hidden="true">→</span></a>
       <div class="mobile-menu__foot">
         <a class="btn btn--primary" href="#yhteystiedot">Ota yhteyttä</a>
@@ -86,7 +88,7 @@
       <div class="container hero__inner">
         <div class="hero__copy">
           <h1 class="hero__title" data-reveal>Roope<br><em>Harju</em></h1>
-          <p class="hero__lead" data-reveal style="--d:.06s">Tieto- ja viestintätekniikan opiskelija ja tekijä. Rakennan verkkosivuja, pelimodeja ja sulautettua ohjelmistoa – uusimpana omana projektina langaton <strong>CornePSP</strong>-näppäimistö ZMK-firmwarella, nice!nano-ohjaimilla ja PSP-tatilla.</p>
+          <p class="hero__lead" data-reveal style="--d:.06s">Tieto- ja viestintätekniikan opiskelija ja tekijä. Rakennan verkkosivuja, työkaluja ja sulautettua ohjelmistoa – uusimpana omana projektina langaton <strong>CornePSP</strong>-näppäimistö ZMK-firmwarella, nice!nano-ohjaimilla ja PSP-tatilla.</p>
           <div class="hero__actions" data-reveal style="--d:.12s">
             <a class="btn btn--primary btn--lg" href="#projektit">
               Tutustu projekteihin
@@ -203,13 +205,13 @@
 
         <div class="filter-bar" role="group" aria-label="Suodata projektit kategorian mukaan" data-reveal>
           <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">
-            Kaikki<span class="filter-btn__count">4</span>
+            Kaikki<span class="filter-btn__count">3</span>
           </button>
           <button class="filter-btn" type="button" data-filter="hardware" aria-pressed="false">
             Lähellä rautaa<span class="filter-btn__count">2</span>
           </button>
           <button class="filter-btn" type="button" data-filter="software" aria-pressed="false">
-            Pelkkää ohjelmistoa<span class="filter-btn__count">2</span>
+            Pelkkää ohjelmistoa<span class="filter-btn__count">1</span>
           </button>
         </div>
 
@@ -359,7 +361,7 @@
             <div class="group-head__title">
               <h3><span class="group-dot" aria-hidden="true"></span>Pelkkää ohjelmistoa</h3>
             </div>
-            <p>Verkkosivuja, pelimodeja ja interaktiivisia kokemuksia, joissa kaikki tapahtuu koodissa.</p>
+            <p>Verkkosivuja, selaintyökaluja ja interaktiivisia kokemuksia, joissa kaikki tapahtuu koodissa.</p>
           </div>
 
           <div class="proj-list">
@@ -393,38 +395,6 @@
               </div>
             </article>
 
-            <!-- No Demo Mode -->
-            <article class="proj" data-reveal style="--d:.06s">
-              <div class="proj__media media--nodemo">
-                <div class="nodemo__flow" aria-hidden="true">
-                  <span class="nodemo__pill nodemo__pill--old">DEMO: true</span>
-                  <svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                  <span class="nodemo__pill nodemo__pill--new">DEMO: false</span>
-                  <span class="nodemo__badge">client-side</span>
-                </div>
-                <pre class="nodemo__code" aria-hidden="true"><code><span class="c-ann">@Mixin</span>(Minecraft.class)
-<span class="c-kw">public abstract class</span> <span class="c-cls">DemoMixin</span> {
-  <span class="c-ann">@Inject</span>(method = <span class="c-str">"isDemo"</span>,
-          at = <span class="c-ann">@At</span>(<span class="c-str">"HEAD"</span>), cancellable = <span class="c-kw">true</span>)
-  <span class="c-kw">private void</span> <span class="c-fn">off</span>(CallbackInfoReturnable&lt;Boolean&gt; cir) {
-    cir.<span class="c-fn">setReturnValue</span>(<span class="c-kw">false</span>);
-  }
-}</code></pre>
-                <div class="nodemo__foot" aria-hidden="true"><span>Fabric · Mixin</span><span>Java 25 · MC 26.3–26.4</span></div>
-              </div>
-              <div class="proj__body">
-                <span class="proj__kind">Client-side Fabric -modi Minecraftille</span>
-                <h3 class="proj__title">No Demo Mode</h3>
-                <p class="proj__text">Kevyt Mixin-pohjainen modi, joka saa Minecraftin (26.3–26.4) käyttäytymään kuin demo-tila ei olisi päällä – myös silloin, kun peli käynnistetään --demo-valitsimella. Yksi isDemo()-kutsun ohitus palauttaa normaalin valikon, maailmat, LANin ja komennot ilman viiden päivän rajoitusta.</p>
-                <ul class="proj__bullets">
-                  <li>Yksi @Mixin ja @Inject – ei Fabric API -riippuvuutta.</li>
-                  <li>Java 25, Fabric Loom ja Gradle; valmis .jar-paketti asennettavaksi mods-kansioon.</li>
-                </ul>
-                <div class="proj__foot">
-                  <span class="proj__meta">Client-side · ei palvelinmuutoksia</span>
-                </div>
-              </div>
-            </article>
           </div>
         </div>
 
@@ -622,7 +592,7 @@
               <div><p class="skill-card__label">Ohjelmistokehitys</p><h3>Työkalut &amp; käytännöt</h3></div>
             </div>
             <div class="chips">
-              <span class="chip">Git</span><span class="chip">GitHub Actions</span><span class="chip">CMake</span><span class="chip">Gradle</span><span class="chip">Qt</span><span class="chip">Fabric Loader</span><span class="chip">Mixin</span><span class="chip">Canvas / SVG</span><span class="chip">Saavutettavuus</span><span class="chip">Responsiivinen UI</span>
+              <span class="chip">Git</span><span class="chip">GitHub Actions</span><span class="chip">CMake</span><span class="chip">Qt</span><span class="chip">Canvas / SVG</span><span class="chip">Saavutettavuus</span><span class="chip">Responsiivinen UI</span>
             </div>
           </article>
 
@@ -637,6 +607,71 @@
               <span class="chip">OpenSCAD</span><span class="chip">PrusaSlicer</span><span class="chip">KiCad</span><span class="chip">LTspice</span><span class="chip">STL-mesh-tarkistus</span><span class="chip">Parametrinen mitoitus</span><span class="chip">3D-tulostus</span>
             </div>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== VASTUSLASKURI ============================== -->
+    <section class="section" id="laskuri">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <h2 class="section-title">Vastuslaskuri</h2>
+          <p class="section-lead">Vastuksen ohmiarvo selviää väriraidoista. Valitse raitojen määrä ja värit – laskuri näyttää resistanssin, toleranssin ja sallitun vaihteluvälin.</p>
+        </div>
+
+        <div class="res-sheet" id="resCalculator" data-reveal>
+          <div class="res-sheet__bar">
+            <div class="res-tabs" role="tablist" aria-label="Vastuksen väriraitojen määrä">
+              <button class="res-tab is-active" type="button" role="tab" id="res-tab-4" data-bands="4" aria-selected="true" aria-controls="resPanel" tabindex="0">4 raitaa</button>
+              <button class="res-tab" type="button" role="tab" id="res-tab-5" data-bands="5" aria-selected="false" aria-controls="resPanel" tabindex="-1">5 raitaa</button>
+              <button class="res-tab" type="button" role="tab" id="res-tab-6" data-bands="6" aria-selected="false" aria-controls="resPanel" tabindex="-1">6 raitaa</button>
+            </div>
+            <span class="res-sheet__hint">Napsauta raidetta tai valitse väri alta</span>
+          </div>
+
+          <div class="res-panel" id="resPanel" role="tabpanel" aria-labelledby="res-tab-4">
+            <div class="res-stage">
+              <div class="res-canvas">
+                <div class="res-figure" id="resFigure">
+                  <noscript>
+                    <svg class="res-svg" viewBox="0 0 720 220" role="img" aria-label="Vastus, jonka väriraidat ovat keltainen, violetti, punainen ja kulta: 4,7 kΩ ±5 %.">
+                      <rect x="6" y="105.5" width="122" height="9" rx="4.5" fill="#c98658"/>
+                      <rect x="592" y="105.5" width="122" height="9" rx="4.5" fill="#c98658"/>
+                      <rect x="118" y="40" width="484" height="140" rx="68" fill="#d5c7b2"/>
+                      <rect x="184" y="40" width="32" height="140" fill="#ebc94a"/>
+                      <rect x="256" y="40" width="32" height="140" fill="#9161ce"/>
+                      <rect x="328" y="40" width="32" height="140" fill="#cf4038"/>
+                      <rect x="504" y="40" width="32" height="140" fill="#cfa64e"/>
+                    </svg>
+                    <p class="res-noscript">Vastuslaskuri tarvitsee JavaScriptin toimiakseen. Esimerkki: keltainen, violetti, punainen ja kulta = 4,7 kΩ ±5 %.</p>
+                  </noscript>
+                </div>
+              </div>
+
+              <div class="res-result" id="resResult">
+                <p class="res-result__label">Resistanssi</p>
+                <p class="res-result__value" id="resValue">4,7 kΩ</p>
+                <p class="res-result__sub" id="resSub">±5 % · kulta</p>
+                <dl class="res-meta">
+                  <div class="res-meta__row">
+                    <dt>Sallittu vaihteluväli</dt>
+                    <dd id="resRange">4,465 – 4,935 kΩ</dd>
+                  </div>
+                  <div class="res-meta__row" id="resTempRow" hidden>
+                    <dt>Lämpötilakerroin</dt>
+                    <dd id="resTemp"></dd>
+                  </div>
+                  <div class="res-meta__row">
+                    <dt>Laskukaava</dt>
+                    <dd id="resFormula">47 × 10² Ω = 4,7 kΩ</dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
+
+            <div class="res-controls" id="resControls" data-bands="4" role="group" aria-label="Väriraitojen valinnat"></div>
+            <span class="sr-only" id="resStatus" role="status" aria-live="polite"></span>
+          </div>
         </div>
       </div>
     </section>
@@ -688,6 +723,8 @@
         <a href="#projektit">Projektit</a>
         <a href="#cornepsp">CornePSP</a>
         <a href="#osaaminen">Osaaminen</a>
+        <a href="#laskuri">Vastuslaskuri</a>
+        <a href="#yhteystiedot">Yhteystiedot</a>
         <a href="https://github.com/p0vdev" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
