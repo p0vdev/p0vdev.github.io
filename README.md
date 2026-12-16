@@ -13,7 +13,7 @@ Oma verkkoportfolio ja CV Roope Harjulle (p0vdev). Sivu on toteutettu HTML:llä,
 
 ## Mitä sivulla on
 
-- **Hero** – nimi isolla Fraunces-otsikolla ja interaktiivinen CornePSP-keymap-arkki. Keymap vaihtaa kerrosta (BASE → ALT → ALT+ → NAV) automaattisesti ja pysähtyy, kun hiiri tai fokus osuu arkille. Kerrospainikkeilla voit selata kerrokset itse.
+- **Hero** – nimi isolla Fraunces-otsikolla ja interaktiivinen CornePSP-keymap-arkki. Keymap vaihtaa kerrosta (BASE → ALT → ALT+ → NAV → FN) automaattisesti ja pysähtyy, kun hiiri tai fokus osuu arkille. Kerrospainikkeilla voit selata kerrokset itse.
 - **Profiili** – lyhyt esittely, tietolista sekä kolme osaamisaluetta: ohjelmisto, lähellä rautaa ja suunnittelu.
 - **Projektit** – kaksi kategoriaa:
   - **Ohjelmistoa lähellä rautaa**: CornePSP ja Speden Peli.
@@ -22,7 +22,7 @@ Oma verkkoportfolio ja CV Roope Harjulle (p0vdev). Sivu on toteutettu HTML:llä,
 - **CornePSP** – oma kärkiprojektiosio:
   - kuvagalleria (OpenSCAD-renderit) ja lightbox
   - signaaliketju: oikea puoli (SAADC + 24 kytkintä) → BLE-split → vasen puoli (keymap + OLED) → tietokone
-  - interaktiivinen keymap-tutkija, jossa on CornePSP v2:n neljä kerrosta (49 näppäintä + PSP-tatti)
+  - interaktiivinen keymap-tutkija, jossa on CornePSP v2:n viisi kerrosta: BASE, ALT, ALT+, NAV ja FN (49 näppäintä + PSP-tatti)
   - teknisiä yksityiskohtia ZMK-shieldistä, analogitatista, LVGL-OLED-näytöstä ja ruuvittomasta press-fit-kotelosta
 - **Osaaminen** – kielten, sulautettujen järjestelmien, ohjelmistokehityksen sekä suunnittelun ja valmistuksen työkalupakki.
 - **Yhteystiedot** – sähköpostilinkki, osoitteen kopiointipainike ja GitHub.
@@ -59,9 +59,9 @@ Hyödyllisiä muokkauskohtia:
 
 - **Värit, fontit ja mitat:** `assets/css/style.css` → `:root`-muuttujat (`--copper`, `--sage`, `--bg`, `--surface`, fonttipinot). Fontit ladataan `index.html`:n Google Fonts -linkistä.
 - **Projektirivit ja tekstit:** `index.html` (kategoriat `data-category="hardware"` ja `data-category="software"`; rivit `.proj`-luokalla).
-- **CornePSP-keymap:** `assets/js/main.js` → `LAYERS`-olio. Jokainen kerros on visualisessa järjestyksessä: kolme ensimmäistä riviä 14 näppäintä (vasen 7 + oikea 7) ja alakerta `{ left, right }` (4 + 4, joista viimeinen oikealla on `JOY`). Merkinnät:
+- **CornePSP-keymap:** `assets/js/main.js` → `LAYERS`-olio (BASE, ALT, ALT+, NAV, FN). Jokainen kerros on visualisessa järjestyksessä: kolme ensimmäistä riviä 14 näppäintä (vasen 7 + oikea 7, peilattu puolisko) ja alakerta `{ left, right }` sarakkeisiin 0, 1, 5 ja 6. Vasemmalla järjestys on `Ctrl, Alt, Win, Space` ja oikealla `JOY, Nav, Bksp, Enter` – oikean puolen c6 = `JOY` on siis sisin sarake ja c0 = Enter uloin. Merkinnät:
   - tavallinen näppäin: `"Q"`
-  - kerrosnäppäin (kupari): `"^Alt"`, `"^Nav"`, `"^Alt+"`
+  - kerrosnäppäin (kupari): `"^Alt"`, `"^Nav"`, `"^Alt+"`, `"^FN"`
   - läpinäkyvä (`&trans`): `"~"` (näyttää pohjakerroksen merkin himmeänä)
   - `JOY` piirtää PSP-tatin ja korostuu automaattisesti NAV-kerroksessa (sage-rinkula = rullaus).
 - **Galleria:** kuvat ja selitteet `assets/js/main.js` → `GALLERY`-lista sekä pikkukuvat `index.html`:ssä.

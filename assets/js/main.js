@@ -28,7 +28,11 @@
   }
 
   /* ======================================================================
-     1. CornePSP-keymap: data & SVG-piirrin (v2, 49 kytkintä, 4 kerrosta)
+     1. CornePSP-keymap: data & SVG-piirrin
+        v2: 49 kytkintä + PSP-tatti, 5 kerrosta (BASE / ALT / ALT+ / NAV / FN).
+        Visual order: rows 0-3 left c0..c6 then right c6..c0.
+        Alakerta: cols [0,1,5,6]; left [Ctrl, Alt, Win, Space],
+        right [JOY, Nav, Bksp, Enter] (right c6 = JOY, right c0 = Enter).
      ====================================================================== */
   var LAYERS = {
     base: {
@@ -39,40 +43,51 @@
         ['Esc', 'Q', 'W', 'E', 'R', 'T', 'Y', 'U', 'I', 'O', 'P', 'Å', 'Del', 'Home'],
         ['Tab', 'A', 'S', 'D', 'F', 'G', 'H', 'J', 'K', 'L', 'Ö', 'Ä', 'End', 'PgUp'],
         ['Shift', 'Z', 'X', 'C', 'V', 'B', 'N', 'M', ',', '.', '-', '<', 'Shift', 'PgDn'],
-        { left: ['Ctrl', '^Alt', 'Win', 'Space'], right: ['Enter', '^Nav', 'Bksp', 'JOY'] }
+        { left: ['Ctrl', '^Alt', 'Win', 'Space'], right: ['JOY', '^Nav', 'Bksp', 'Enter'] }
       ]
     },
     alt: {
       name: 'ALT',
       joy: 'point',
-      desc: 'Pidä vasemman puolen Alt-näppäintä pohjassa: numerot, sulut ja ohjelmoinnin erikoismerkit löytyvät vasemmalta. Oikea puoli jatkaa toimintaansa ennallaan.',
+      desc: 'Pidä vasemman puolen Alt-näppäintä: numerot 1–0 löytyvät yläriviltä molemmilta puolilta, ja pilkku, piste ja miinus antavat merkit ; : _. Oikean puolen Nav-näppäin toimii samalla FN-näppäimenä.',
       rows: [
-        ['1', '2', '3', '4', '5', '6', '7', '~', '~', '~', '~', '~', '~', '~'],
+        ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '~', '~', '~', '~'],
         ['~', '~', '~', '~', '~', '(', ')', '~', '~', '~', '~', '~', '~', '~'],
-        ['^Alt+', '<', '\\', '£', '$', '{', '}', '~', '~', '~', '~', '~', '~', '~'],
-        { left: ['~', '^Alt', '~', '~'], right: ['~', '^Nav', '~', '~'] }
+        ['^Alt+', '<', '\\', '£', '$', '{', '}', '~', ';', ':', '_', '~', '~', '~'],
+        { left: ['~', '^Alt', '~', '~'], right: ['JOY', '^FN', '~', '~'] }
       ]
     },
     altplus: {
       name: 'ALT+',
       joy: 'point',
-      desc: 'Pidä Alt pohjassa ja paina vasenta Shiftiä: esiin tulevat !, ", £, #, %, &, /, hakasulut ja muut Shift-symbolit.',
+      desc: 'Pidä Alt pohjassa ja paina vasenta Shiftiä: saat symbolit !, ", £, #, %, &, / sekä ( ) = ja [ ]. Myös , . - antavat edelleen ; : _.',
       rows: [
-        ['!', '"', '£', '#', '%', '&', '/', '~', '~', '~', '~', '~', '~', '~'],
+        ['!', '"', '£', '#', '%', '&', '/', '(', ')', '=', '~', '~', '~', '~'],
         ['~', '~', '~', '~', '~', '[', ']', '~', '~', '~', '~', '~', '~', '~'],
-        ['^Alt+', '>', '\\', '£', '$', '{', '}', '~', '~', '~', '~', '~', '~', '~'],
-        { left: ['~', '^Alt', '~', '~'], right: ['~', '^Nav', '~', '~'] }
+        ['^Alt+', '>', '\\', '£', '$', '{', '}', '~', ';', ':', '_', '~', '~', '~'],
+        { left: ['~', '^Alt', '~', '~'], right: ['JOY', '^FN', '~', '~'] }
       ]
     },
     nav: {
       name: 'NAV',
       joy: 'scroll',
-      desc: 'Pidä oikean puolen Nav-näppäintä: nuolet, media, Bluetooth-profiilit (BT0–BT4), parituksen tyhjennys (CLR) ja USB/BLE-vaihto (OUT). Tatti vaihtuu rullaustilaan.',
+      desc: 'Pidä oikean puolen Nav-näppäintä: nuolet, media, Bluetooth-profiilit (BT0–BT4), parituksen tyhjennys (CLR) ja USB/BLE-vaihto (OUT). Tatti vaihtuu rullaustilaan, ja vasemman puolen Alt-näppäin toimii FN-näppäimenä.',
       rows: [
         ['~', '~', '~', '~', '~', '~', '~', 'CLR', 'BT0', 'BT1', 'BT2', 'BT3', 'BT4', 'OUT'],
         ['~', '~', '~', '~', '~', '~', '~', '←', '↓', '↑', '→', 'Home', 'End', 'Del'],
         ['~', '~', '~', '~', '~', '~', '~', 'Prev', 'Play', 'Next', 'Mute', 'Vol−', 'Vol+', 'Boot'],
-        { left: ['~', '~', '~', '~'], right: ['~', '^Nav', '~', 'JOY'] }
+        { left: ['~', '^FN', '~', '~'], right: ['JOY', '^Nav', '~', '~'] }
+      ]
+    },
+    fn: {
+      name: 'FN',
+      joy: 'point',
+      desc: 'Pidä vasemman puolen Alt ja oikean puolen Nav pohjassa – kummassa järjestyksessä tahansa. Ylärivin numeropaikoilta löytyvät F1–F12: vasemmalta F1–F7 ja oikealta F8–F12.',
+      rows: [
+        ['F1', 'F2', 'F3', 'F4', 'F5', 'F6', 'F7', 'F8', 'F9', 'F10', 'F11', 'F12', '~', '~'],
+        ['~', '~', '~', '~', '~', '~', '~', '~', '~', '~', '~', '~', '~', '~'],
+        ['~', '~', '~', '~', '~', '~', '~', '~', '~', '~', '~', '~', '~', '~'],
+        { left: ['~', '^Alt', '~', '~'], right: ['JOY', '^Nav', '~', '~'] }
       ]
     }
   };
@@ -220,7 +235,7 @@
   if (heroKb) {
     var heroPills = $$('.kb-pill', $('#heroLayers'));
     var heroJoy = $('#heroJoy');
-    var heroOrder = ['base', 'alt', 'altplus', 'nav'];
+    var heroOrder = ['base', 'alt', 'altplus', 'nav', 'fn'];
     var heroWindow = $('#heroWindow');
     var heroLayer = 'base';
     var heroUser = false;
