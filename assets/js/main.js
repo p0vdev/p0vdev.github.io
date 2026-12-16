@@ -1,6 +1,6 @@
 /* ==========================================================================
-   Roope Harju — p0vdev.github.io
-   Vanilla-JavaScript: navigaatio, scroll-palkki, paljastusanimaatiot,
+   Roope Harju – p0vdev.github.io
+   Vanilla-JavaScript: navigaatio, headerin tila, mobiilivalikko,
    CornePSP-keymapin SVG-piirto, projektisuodatin, galleria/lightbox,
    sähköpostin kopiointi ja vastuslaskuri. Ei riippuvuuksia.
    ========================================================================== */
@@ -8,7 +8,6 @@
   'use strict';
 
   var doc = document;
-  var root = doc.documentElement;
   var $ = function (sel, ctx) { return (ctx || doc).querySelector(sel); };
   var $$ = function (sel, ctx) { return Array.prototype.slice.call((ctx || doc).querySelectorAll(sel)); };
   var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -82,7 +81,7 @@
     fn: {
       name: 'FN',
       joy: 'point',
-      desc: 'Pidä vasemman puolen Alt ja oikean puolen Nav pohjassa – kummassa järjestyksessä tahansa. Ylärivin numeropaikoilta löytyvät F1–F12: vasemmalta F1–F7 ja oikealta F8–F12.',
+      desc: 'Pidä vasemman puolen Alt ja oikean puolen Nav pohjassa, kummassa järjestyksessä tahansa. Ylärivin numeropaikoilta löytyvät F1–F12: vasemmalta F1–F7 ja oikealta F8–F12.',
       rows: [
         ['F1', 'F2', 'F3', 'F4', 'F5', 'F6', 'F7', 'F8', 'F9', 'F10', 'F11', 'F12', '~', '~'],
         ['~', '~', '~', '~', '~', '~', '~', '~', '~', '~', '~', '~', '~', '~'],
@@ -331,28 +330,24 @@
   }
 
   /* ======================================================================
-     2. Header, scroll-edistymispalkki ja aktiivinen valikkokohta
+     2. Header ja aktiivinen valikkokohta
      ====================================================================== */
   var header = $('#header');
-  var scrollBar = $('#scrollBar');
   var navLinks = $$('.nav a[data-nav]');
   var navSections = navLinks.map(function (a) { return doc.getElementById(a.getAttribute('data-nav')); }).filter(Boolean);
 
   var updateScrollUI = function () {
     var y = window.pageYOffset || doc.documentElement.scrollTop || 0;
     if (header) header.classList.toggle('is-scrolled', y > 14);
-    if (scrollBar) {
-      var max = Math.max(0, doc.documentElement.scrollHeight - window.innerHeight);
-      var p = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
-      scrollBar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
-    }
-    var probe = y + Math.max(180, window.innerHeight * 0.5);
+    var line = Math.min(220, Math.max(140, window.innerHeight * 0.3));
     var active = '';
     navSections.forEach(function (sec) {
-      if (sec.offsetTop <= probe) active = sec.id;
+      if (sec.getBoundingClientRect().top <= line) active = sec.id;
     });
     var contactSection = doc.getElementById('yhteystiedot');
-    if (contactSection && contactSection.offsetTop <= probe) active = '';
+    var atBottom = y + window.innerHeight >= doc.documentElement.scrollHeight - 4;
+    var contactLine = Math.max(line, window.innerHeight * 0.65);
+    if (contactSection && (contactSection.getBoundingClientRect().top <= contactLine || atBottom)) active = '';
     navLinks.forEach(function (a) {
       a.classList.toggle('is-active', a.getAttribute('data-nav') === active);
     });
@@ -396,24 +391,7 @@
   }
 
   /* ======================================================================
-     4. Paljastusanimaatiot vieritettäessä
-     ====================================================================== */
-  var revealEls = $$('[data-reveal]');
-  if (revealEls.length && !reduceMotion && 'IntersectionObserver' in window) {
-    root.classList.add('reveal-ready');
-    var revealObserver = new IntersectionObserver(function (entries, obs) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          obs.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.06, rootMargin: '0px 0px -5% 0px' });
-    revealEls.forEach(function (el) { revealObserver.observe(el); });
-  }
-
-  /* ======================================================================
-     5. Projektien kategoriasuodatin
+     4. Projektien kategoriasuodatin
      ====================================================================== */
   var filterBtns = $$('.filter-btn');
   var projGroups = $$('.proj-group');
@@ -439,33 +417,33 @@
   });
 
   /* ======================================================================
-     6. CornePSP-galleria & lightbox
+     5. CornePSP-galleria & lightbox
      ====================================================================== */
   var GALLERY = [
     {
       src: 'assets/img/corne-eye.png',
       alt: 'Leikkauskuva CornePSP-näppäimistön molemmista puoliskoista: akut, nice!nano-ohjaimet, OLEDit ja PSP-tatti.',
-      cap: 'Leikkauskuva paljastaa molempien puoliskojen elektroniikan: LiPo-akut, nice!nano v2:t, OLEDit ja PSP-tatin.'
+      cap: 'Molempien puoliskojen sisus: LiPo-akut, nice!nano v2 -ohjaimet, OLEDit ja PSP-tatti.'
     },
     {
       src: 'assets/img/corne-solid.png',
       alt: 'CornePSP v2 valmiina kokonaisuutena: kaksi puoliskoa, OLED-ikkunat ja PSP-tatti oikealla.',
-      cap: 'Valmis kokonaisuus: 49 kytkintä 7×4-ortogridissä, OLED-ikkunat ja PSP-1000-tatti oikean puolen alakulmassa.'
+      cap: 'Valmis kokonaisuus: 49 kytkintä, OLED-ikkunat ja PSP-tatti oikealla.'
     },
     {
       src: 'assets/img/corne-cutaway.png',
       alt: 'CornePSP-kotelo ylhäältä leikattuna: oranssit LiPo-akut ja keskituet näkyvissä.',
-      cap: 'Kotelo ylhäältä leikattuna: 2000 mAh LiPo -taskut, keskituet ja ruuviton snap-fit-runko.'
+      cap: 'Kotelo ylhäältä: 2000 mAh LiPo -akkujen taskut, keskituet ja snap-fit-kiinnitys.'
     },
     {
       src: 'assets/img/corne-oled.png',
       alt: 'Lähikuva CornePSP:n 0,96 tuuman OLED-näytöstä ja kotelon muotoillusta ikkunasta.',
-      cap: '0,96″ SSD1306 -OLED 22,5° kallistetussa pesässään – näkymä on suunniteltu parametrisesti.'
+      cap: '0,96″ SSD1306-OLED 22,5° kallistetussa ikkunassa.'
     },
     {
       src: 'assets/img/corne-joystick.png',
       alt: 'Oikean puolen leikkauskuva: PSP-1000-tatti (violetti), 2000 mAh LiPo -akku (oranssi), OLED ja nice!nano v2.',
-      cap: 'Oikea puolisko leikattuna: PSP-1000-tatti (violetti), 2000 mAh LiPo -akku, OLED ja nice!nano v2 – sama puoli lukee tatin SAADC:llä ja lähettää liikkeen BLE:n yli.'
+      cap: 'Oikea puolisko leikattuna: PSP-1000-tatti, 2000 mAh LiPo -akku, OLED ja nice!nano v2. Tämä puoli lukee tatin SAADC:llä ja lähettää liikkeen BLE:n yli.'
     }
   ];
 
@@ -547,7 +525,7 @@
   })();
 
   /* ======================================================================
-     7. Sähköpostin kopiointi
+     6. Sähköpostin kopiointi
      ====================================================================== */
   var copyBtn = $('#copyEmail');
   if (copyBtn) {
@@ -601,7 +579,7 @@
   }
 
   /* ======================================================================
-     8. Vastuslaskuri: värikoodeista ohmiarvoksi (4, 5 ja 6 raitaa)
+     7. Vastuslaskuri: värikoodeista ohmiarvoksi (4, 5 ja 6 raitaa)
      ====================================================================== */
   (function initResistorCalculator() {
     var tool = $('#resCalculator');
@@ -633,7 +611,7 @@
     var R_DIGIT3 = { type: 'digit', label: '3. raita', colors: DIGIT_ALL };
     var R_MULT = { type: 'mult', label: 'Kerroin', colors: MULT_COLORS };
     var R_TOL = { type: 'tol', label: 'Toleranssi', colors: TOL_COLORS };
-    var R_TEMP = { type: 'temp', label: 'Lämpötilakerroin', colors: TEMP_COLORS };
+    var R_TEMP = { type: 'temp', label: 'Lämpötila', aria: 'Lämpötilakerroin', colors: TEMP_COLORS };
 
     var BAND_ROLES = {
       4: [R_FIRST, R_DIGIT2, R_MULT, R_TOL],
@@ -797,6 +775,7 @@
         var options = role.colors.map(function (key) {
           return '<option value="' + key + '">' + esc(COLORS[key].name) + '</option>';
         }).join('');
+        var aria = role.aria ? ' aria-label="' + esc(role.aria) + '"' : '';
         return '<div class="res-field">' +
             '<div class="res-field__top">' +
               '<label class="res-field__label" for="resBand' + idx + '">' + esc(role.label) + '</label>' +
@@ -804,7 +783,7 @@
             '</div>' +
             '<div class="res-pick">' +
               '<span class="res-pick__dot" id="resBandDot' + idx + '" aria-hidden="true"></span>' +
-              '<select id="resBand' + idx + '" data-band="' + idx + '">' + options + '</select>' +
+              '<select id="resBand' + idx + '" data-band="' + idx + '"' + aria + '>' + options + '</select>' +
               '<svg class="res-pick__chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
             '</div>' +
           '</div>';
@@ -926,7 +905,7 @@
   })();
 
   /* ======================================================================
-     9. Alatunnisteen vuosi
+     8. Alatunnisteen vuosi
      ====================================================================== */
   var yearEl = $('#year');
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
