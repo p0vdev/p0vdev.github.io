@@ -5,14 +5,20 @@ Lähdekoodi: [github.com/p0vdev/p0vdev.github.io](https://github.com/p0vdev/p0vd
 
 Oma verkkoportfolio ja CV Roope Harjulle (p0vdev). Sivu on toteutettu HTML:llä, CSS:llä ja JavaScriptillä – ei frameworkkeja, ei build-vaihetta eikä JavaScript-riippuvuuksia.
 
+## Ilme: Grafiitti & kupari
+
+- **Värit:** lämmin grafiitinharmaa pohja (`#171513`), kupari pääaksenttina (`#d98e5a`) ja hillitty sage sivusävynä (`#9db8ab`). Ei hehkuja, liukuvärejä eikä monivärisiä korostuksia.
+- **Typografia:** Fraunces (otsikot, myös kursiivi), Public Sans (leipäteksti) ja IBM Plex Mono (pienet tekniset merkinnät) Google Fontsista.
+- **Rakenne:** editorial-henkinen ja kevyt – hero ilman feikki-ikkunakehyksiä, keymap omana teknisenä arkkinsa, faktat tietolistana, projektit vuorotellen kuvina ja tekstinä ohuin väliviivoin, osaaminen ja tekniikkadetaljit hairline-jaoilla.
+
 ## Mitä sivulla on
 
-- **Hero** – esittely ja interaktiivinen CornePSP-keymap, joka vaihtaa kerrosta (BASE → ALT → ALT+ → NAV) automaattisesti ja pysähtyy, kun hiiri tai fokus osuu kortille. Kerrospainikkeilla voit selata kerrokset itse.
-- **Profiili** – lyhyt esittely, `roope.json`-tietokortti sekä kolme osaamisaluetta: ohjelmisto, lähellä rautaa -osaaminen ja suunnittelu.
-- **Projektit** – jaettu kahteen kategoriaan:
-  - **Ohjelmistoa lähellä rautaa** (*Software close to hardware*): CornePSP ja Speden Peli.
-  - **Pelkkää ohjelmistoa** (*Pure software*): Kaari & Akseli -konseptisivusto ja No Demo Mode -Fabric-modi.
-  - Suodatinpainikkeilla voi näyttää kaikki tai vain toisen kategorian.
+- **Hero** – nimi isolla Fraunces-otsikolla ja interaktiivinen CornePSP-keymap-arkki. Keymap vaihtaa kerrosta (BASE → ALT → ALT+ → NAV) automaattisesti ja pysähtyy, kun hiiri tai fokus osuu arkille. Kerrospainikkeilla voit selata kerrokset itse.
+- **Profiili** – lyhyt esittely, tietolista sekä kolme osaamisaluetta: ohjelmisto, lähellä rautaa ja suunnittelu.
+- **Projektit** – kaksi kategoriaa:
+  - **Ohjelmistoa lähellä rautaa**: CornePSP ja Speden Peli.
+  - **Pelkkää ohjelmistoa**: Kaari & Akseli -konseptisivusto ja No Demo Mode -Fabric-modi.
+  - Alleviivatut suodatinpainikkeet näyttävät kaikki tai vain toisen kategorian. Projektit esitetään editorial-riveinä, joissa kuva ja teksti vuorottelevat.
 - **CornePSP** – oma kärkiprojektiosio:
   - kuvagalleria (OpenSCAD-renderit) ja lightbox
   - signaaliketju: oikea puoli (SAADC + 24 kytkintä) → BLE-split → vasen puoli (keymap + OLED) → tietokone
@@ -31,7 +37,7 @@ Vanhat osoitteet `/projektit.html` ja `/ota_yhteytta.html` ohjaavat etusivun vas
 ├── projektit.html                 # Uudelleenohjaus → index.html#projektit
 ├── ota_yhteytta.html              # Uudelleenohjaus → index.html#yhteystiedot
 ├── assets/
-│   ├── css/style.css              # Minimalistinen teema, komponentit, responsiivisuus, animaatiot
+│   ├── css/style.css              # Grafiitti & kupari -teema, komponentit, responsiivisuus, animaatiot
 │   ├── js/main.js                 # Navigaatio, keymap-renderöijä, suodatin, galleria, lightbox, kopiointi
 │   └── img/
 │       ├── favicon.svg            # Split-näppäimistön logo
@@ -51,13 +57,13 @@ Sivu on täysin staattinen, joten riittää avata `index.html` selaimessa tai ta
 
 Hyödyllisiä muokkauskohtia:
 
-- **Värit, fontit ja mitat:** `assets/css/style.css` → `:root`-muuttujat.
-- **Projektikortit ja tekstit:** `index.html` (projektit-kategoriat `data-category="hardware"` ja `data-category="software"`).
+- **Värit, fontit ja mitat:** `assets/css/style.css` → `:root`-muuttujat (`--copper`, `--sage`, `--bg`, `--surface`, fonttipinot). Fontit ladataan `index.html`:n Google Fonts -linkistä.
+- **Projektirivit ja tekstit:** `index.html` (kategoriat `data-category="hardware"` ja `data-category="software"`; rivit `.proj`-luokalla).
 - **CornePSP-keymap:** `assets/js/main.js` → `LAYERS`-olio. Jokainen kerros on visualisessa järjestyksessä: kolme ensimmäistä riviä 14 näppäintä (vasen 7 + oikea 7) ja alakerta `{ left, right }` (4 + 4, joista viimeinen oikealla on `JOY`). Merkinnät:
   - tavallinen näppäin: `"Q"`
-  - kerrosnäppäin (amber): `"^Alt"`, `"^Nav"`, `"^Alt+"`
+  - kerrosnäppäin (kupari): `"^Alt"`, `"^Nav"`, `"^Alt+"`
   - läpinäkyvä (`&trans`): `"~"` (näyttää pohjakerroksen merkin himmeänä)
-  - `JOY` piirtää PSP-tatin ja korostuu automaattisesti NAV-kerroksessa.
+  - `JOY` piirtää PSP-tatin ja korostuu automaattisesti NAV-kerroksessa (sage-rinkula = rullaus).
 - **Galleria:** kuvat ja selitteet `assets/js/main.js` → `GALLERY`-lista sekä pikkukuvat `index.html`:ssä.
 
 ## Saavutettavuus ja suorituskyky
