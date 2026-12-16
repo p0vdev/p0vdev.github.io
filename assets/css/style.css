@@ -1071,13 +1071,36 @@ section[id],
   border: 1px solid var(--border-strong);
   background: var(--surface);
 }
+.res-mode-row { padding: 12px 22px 0; }
+.res-mode {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 5px;
+  border: 1px solid var(--border);
+  background: #171412;
+}
+.res-mode__btn {
+  padding: 7px 12px;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background .2s, color .2s;
+}
+.res-mode__btn:hover { color: var(--ink); }
+.res-mode__btn.is-active { background: var(--copper); color: #1a110a; }
 .res-sheet__bar {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
   gap: 2px 24px;
   flex-wrap: wrap;
-  padding: 6px 22px 0;
+  padding: 2px 22px 0;
   border-bottom: 1px solid var(--border);
 }
 .res-tabs { display: flex; flex-wrap: wrap; gap: 0 26px; }
@@ -1247,6 +1270,13 @@ section[id],
   line-height: 1.4;
   white-space: nowrap;
 }
+.res-field__help {
+  min-height: 35px;
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--text-soft);
+}
 .res-pick {
   position: relative;
   display: flex;
@@ -1304,6 +1334,90 @@ section[id],
   color: var(--muted);
   pointer-events: none;
 }
+
+/* --- Arvosta värit -syöte --- */
+.res-encode {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px 18px;
+  padding: 16px 22px 18px;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
+.res-encode__field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 0 1 360px;
+  min-width: 0;
+}
+.res-encode__label {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--muted);
+}
+.res-encode__row { display: flex; gap: 8px; }
+.res-input {
+  flex: 1;
+  min-width: 0;
+  height: 42px;
+  padding: 0 12px;
+  border-radius: 3px;
+  border: 1px solid var(--border);
+  background: #171412;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 500;
+  transition: border-color .2s, background .2s;
+}
+.res-input::placeholder { color: var(--muted); opacity: .8; }
+.res-input:hover { border-color: var(--border-strong); background: #1b1714; }
+.res-input:focus {
+  border-color: var(--sage);
+  outline: 2px solid var(--sage);
+  outline-offset: 2px;
+}
+.res-input[aria-invalid="true"] { border-color: var(--copper); }
+.res-encode__submit {
+  flex: none;
+  height: 42px;
+  padding: 0 16px;
+  font-size: 13.5px;
+}
+.res-encode__help {
+  flex: 1 1 300px;
+  margin: 0;
+  padding-bottom: 3px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.res-encode__help strong { color: var(--text-soft); font-weight: 600; }
+.res-encode__error {
+  flex: 1 0 100%;
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--copper-soft);
+}
+.res-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 150px;
+  margin: 0;
+  padding: 16px;
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.res-result.is-empty .res-meta { display: none; }
+.res-result.is-empty .res-result__value { color: var(--muted); }
 
 /* --------------------------------------------------------------------------
    9. Osaaminen
@@ -1586,9 +1700,14 @@ section[id],
   .gallery__main { aspect-ratio: 16 / 10; }
   .gallery__thumbs { gap: 6px; }
   .proj__media { aspect-ratio: 16 / 10.5; }
-  .res-sheet__bar { padding: 4px 16px 0; }
+  .res-mode-row { padding: 12px 16px 0; }
+  .res-sheet__bar { padding: 2px 16px 0; }
   .res-tabs { gap: 0 22px; }
   .res-sheet__hint { padding-bottom: 11px; font-size: 12px; }
+  .res-encode { padding: 14px 14px 16px; gap: 10px 12px; }
+  .res-encode__field { flex: 1 1 100%; }
+  .res-encode__help { flex-basis: 100%; padding-bottom: 0; }
+  .res-encode__submit { padding: 0 14px; }
   .res-canvas { padding: 20px 14px 18px; }
   .res-result { padding: 22px 18px 24px; }
   .res-result__value { font-size: clamp(2.4rem, 11.5vw, 3.2rem); }

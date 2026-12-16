@@ -25,10 +25,11 @@ Oma verkkoportfolio ja CV Roope Harjulle (p0vdev). Sivu on toteutettu HTML:llä,
   - interaktiivinen keymap-tutkija, jossa on CornePSP v2:n viisi kerrosta: BASE, ALT, ALT+, NAV ja FN (49 näppäintä + PSP-tatti)
   - teknisiä yksityiskohtia ZMK-shieldistä, analogitatista, LVGL-OLED-näytöstä ja ruuvittomasta press-fit-kotelosta
 - **Osaaminen** – kielet, sulautetut järjestelmät, ohjelmointi ja työkalut sekä elektroniikka ja valmistus tavallisina riveinä ilman siruja tai kortteja.
-- **Vastuslaskuri** – interaktiivinen vastuksen värikoodilaskuri 4, 5 ja 6 raidan vastuksille:
-  - raitojen määrä valitaan välilehdistä; värit valitaan valikoista tai klikkaamalla raidetta itse vastuksesta (myös Enter ja välilyönti toimivat)
-  - tulos näyttää resistanssin (Ω / kΩ / MΩ / GΩ), toleranssin, sallitun vaihteluvälin ja laskukaavan
-  - 6 raidan tilassa mukana on myös lämpötilakerroin (ppm/K)
+- **Vastuslaskuri** – interaktiivinen vastuksen värikoodilaskuri 4, 5 ja 6 raidan vastuksille kahteen suuntaan:
+  - **Väreistä arvo:** raitojen määrä valitaan välilehdistä; värit valitaan valikoista tai klikkaamalla raidetta itse vastuksesta (myös Enter ja välilyönti toimivat). Jokaisen valinnan alla kerrotaan, miten se vaikuttaa: esimerkiksi "1. numero: keltainen = 4.", "Punainen kertoo arvon 100-kertaiseksi." tai "Kulta sallii ±5 % poikkeaman."
+  - **Arvosta värit:** kirjoita resistanssi (esim. `4,7k`, `4700`, `220R`, `1M`, `4k7`, `R47`) ja valitse raitamäärä. Laskuri valitsee lähimmän värikoodin, piirtää vastuksen ja näyttää värit, arvon, eron pyyntöön sekä laskukaavan. 4 raitaa antaa ±5 % (kulta), 5 ja 6 raitaa ±1 % (ruskea) ja 6 raitaa lisäksi 100 ppm/K:n lämpötilakertoimen.
+  - Värikoodin alueet: 4 raitaa 0,1 Ω – 99 GΩ, 5 ja 6 raitaa 1 Ω – 999 GΩ. Virheellinen syöte ja alueen ulkopuolinen arvo näytetään selkeinä virheilmoituksina.
+  - Tulos näyttää resistanssin (Ω / kΩ / MΩ / GΩ), toleranssin, sallitun vaihteluvälin ja laskukaavan; 6 raidan tilassa myös lämpötilakertoimen (ppm/K).
 - **Yhteystiedot** – sähköpostilinkki, osoitteen kopiointipainike ja GitHub.
 
 ## Tiedostot
@@ -65,12 +66,12 @@ Hyödyllisiä muokkauskohtia:
   - läpinäkyvä (`&trans`): `"~"` (näyttää pohjakerroksen merkin himmeänä)
   - `JOY` piirtää PSP-tatin ja korostuu automaattisesti NAV-kerroksessa (sage-rinkula = rullaus).
 - **Galleria:** kuvat ja selitteet `assets/js/main.js` → `GALLERY`-lista sekä pikkukuvat `index.html`:ssä.
-- **Vastuslaskuri:** `assets/js/main.js` → `initResistorCalculator`. Värien nimet, hex-arvot sekä kerroin-, toleranssi- ja lämpötilakerroinluvut ovat `COLORS`-oliossa; raitakohtaiset sallitut värit ja nimikkeet `BAND_ROLES`-oliossa. Kontti on `#resCalculator` `index.html`:ssä. Kuudennen raidan valinnan näkyvä nimi on "Lämpötila" ja `aria-label` "Lämpötilakerroin".
+- **Vastuslaskuri:** `assets/js/main.js` → `initResistorCalculator`. Värien nimet, hex-arvot sekä kerroin-, toleranssi- ja lämpötilakerroinluvut ovat `COLORS`-oliossa; raitakohtaiset sallitut värit, nimikkeet ja apuritekstit `BAND_ROLES`- ja `roleHelp`-rakenteissa. `parseResistance` lukee syötteen (ohmit, k/M/G-etuliitteet, RKM-merkinnät ja `ohm`/`Ω`-päätteet), `findClosestResistor` valitsee lähimmän värikoodin ja `setCalcMode` vaihtaa "Väreistä arvo"- ja "Arvosta värit" -tilojen välillä. Kontti on `#resCalculator` `index.html`:ssä; syöte on `#resEncode`-lomakkeessa ja tulos `#resResultEncode`-paneelissa. Kuudennen raidan valinnan näkyvä nimi on "Lämpötila" ja `aria-label` "Lämpötilakerroin".
 
 ## Saavutettavuus ja suorituskyky
 
 - Semanttinen rakenne, skip-linkki, näkyvät fokusrenkaat ja `aria`-määritteet (valikko, välilehdet, galleria/dialogi, ilmoitusalueet).
-- Vastuslaskurin raidat ovat fokusoitavia SVG-painikkeita (Enter/välilyönti vaihtaa väriä) ja valinnat tavallisia `<select>`-kenttiä; tulos päivittyy `aria-live`-alueelle.
+- Vastuslaskurin raidat ovat fokusoitavia SVG-painikkeita (Enter/välilyönti vaihtaa väriä) ja valinnat tavallisia `<select>`-kenttiä, jotka on kytketty apuriteksteihin `aria-describedby`-määritteellä. "Arvosta värit" -tilassa syöte on oma lomakekenttänsä, virheet ilmoitetaan `role="alert"`-alueella ja valmis vastus on staattinen `role="img"`-SVG. Tulos päivittyy `aria-live`-alueelle.
 - Lightbox käyttää natiivia `<dialog>`-elementtiä: Esc sulkee, nuolinäppäimet vaihtavat kuvaa ja fokus palaa avaajalle.
 - `prefers-reduced-motion` pysäyttää automaattisen kerrosvaihdon ja animaatiot.
 - Ei ulkoisia JavaScript-kirjastoja; ainoat verkkopyynnöt ovat Google Fonts -fontit ja sivun omat kuvat.

@@ -606,9 +606,9 @@
     var TOL_COLORS = ['brown', 'red', 'green', 'blue', 'violet', 'grey', 'gold', 'silver'];
     var TEMP_COLORS = ['black', 'brown', 'red', 'orange', 'yellow', 'green', 'blue', 'violet', 'grey'];
 
-    var R_FIRST = { type: 'digit', label: '1. raita', colors: DIGIT_FIRST };
-    var R_DIGIT2 = { type: 'digit', label: '2. raita', colors: DIGIT_ALL };
-    var R_DIGIT3 = { type: 'digit', label: '3. raita', colors: DIGIT_ALL };
+    var R_FIRST = { type: 'digit', kind: 'first', label: '1. raita', colors: DIGIT_FIRST };
+    var R_DIGIT2 = { type: 'digit', kind: 'second', label: '2. raita', colors: DIGIT_ALL };
+    var R_DIGIT3 = { type: 'digit', kind: 'third', label: '3. raita', colors: DIGIT_ALL };
     var R_MULT = { type: 'mult', label: 'Kerroin', colors: MULT_COLORS };
     var R_TOL = { type: 'tol', label: 'Toleranssi', colors: TOL_COLORS };
     var R_TEMP = { type: 'temp', label: 'Lämpötila', aria: 'Lämpötilakerroin', colors: TEMP_COLORS };
@@ -659,12 +659,38 @@
       return trimZero((low / unit.f).toFixed(4)) + ' – ' + trimZero((high / unit.f).toFixed(4)) + ' ' + unit.u;
     }
 
+    function fiGroup(intStr) {
+      return intStr.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+    }
+
+    function colorNames(cols) {
+      return cols.map(function (key) { return COLORS[key].name.toLowerCase(); });
+    }
+
     function roleValue(role, key) {
       var c = COLORS[key];
       if (role.type === 'digit') return String(c.digit);
       if (role.type === 'mult') return c.mark;
       if (role.type === 'tol') return '±' + fiNum(c.tol) + ' %';
       return c.temp + ' ppm/K';
+    }
+
+    function roleHelp(role, key) {
+      var c = COLORS[key];
+      var lower = c.name.toLowerCase();
+      if (role.type === 'digit') {
+        if (role.kind === 'first') return '1. numero: ' + lower + ' = ' + c.digit + '.';
+        if (role.kind === 'second') return '2. numero: ' + lower + ' = ' + c.digit + '.';
+        return '3. numero: ' + lower + ' = ' + c.digit + '.';
+      }
+      if (role.type === 'mult') {
+        if (key === 'black') return 'Musta ei muuta arvoa.';
+        if (key === 'gold') return 'Kulta jakaa arvon kymmenellä.';
+        if (key === 'silver') return 'Hopea jakaa arvon sadalla.';
+        return c.name + ' kertoo arvon ' + fiGroup(String(Math.round(c.mult))) + '-kertaiseksi.';
+      }
+      if (role.type === 'tol') return c.name + ' sallii ±' + fiNum(c.tol) + ' % poikkeaman.';
+      return c.name + ' = ' + c.temp + ' ppm/K.';
     }
 
     function calculate(count, cols) {
@@ -696,7 +722,78 @@
       return result;
     }
 
-    function resistorSVG(count, cols) {
+    /* --- Arvosta värit: syötteen luku, lähin värikoodi ja vertailu --- */
+    var MULT_FACTORS = { r: 1, k: 1e3, m: 1e6, g: 1e9, '': 1 };
+
+    function parseResistance(raw) {
+      if (raw === null || raw === undefined) return null;
+      var s = String(raw).toLowerCase().trim();
+      if (!s) return null;
+      s = s.replace(/\s+/g, '').replace(/,/g, '.');
+      s = s.replace(/ohmia|ohmi|ohms|ohm|[ωΩ\u2126]/g, '');
+      if (!s) return null;
+
+      var value = null;
+      var rkm = s.match(/^(\d*)([rkmg])(\d*)$/);
+      if (rkm && (rkm[1] || rkm[3])) {
+        var whole = rkm[1] || '0';
+        var valStr = rkm[3] ? whole + '.' + rkm[3] : whole;
+        value = parseFloat(valStr) * MULT_FACTORS[rkm[2]];
+      } else {
+        var plain = s.match(/^(\d+(?:\.\d*)?)([rkmg]?)$/);
+        if (!plain) return null;
+        value = parseFloat(plain[1]) * MULT_FACTORS[plain[2] || ''];
+      }
+      if (!isFinite(value) || value <= 0) return null;
+      return value;
+    }
+
+    function bandLimits(count) {
+      var digitCount = count === 4 ? 2 : 3;
+      return {
+        min: Math.pow(10, digitCount - 1) * 0.01,
+        max: (Math.pow(10, digitCount) - 1) * 1e9
+      };
+    }
+
+    function findClosestResistor(target, count) {
+      var lim = bandLimits(count);
+      if (target < lim.min * (1 - 1e-9) || target > lim.max * (1 + 1e-9)) return null;
+      var digitCount = count === 4 ? 2 : 3;
+      var lo = Math.pow(10, digitCount - 1);
+      var hi = Math.pow(10, digitCount) - 1;
+      var best = null;
+      var bestErr = Infinity;
+      var d, i, v, err;
+      for (d = lo; d <= hi; d++) {
+        for (i = 0; i < MULT_COLORS.length; i++) {
+          v = d * COLORS[MULT_COLORS[i]].mult;
+          err = Math.abs(v - target) / target;
+          if (err < bestErr - 1e-15) {
+            bestErr = err;
+            best = { value: v, digits: String(d), mult: MULT_COLORS[i] };
+          }
+        }
+      }
+      if (!best) return null;
+      var cols = best.digits.split('').map(function (ch) { return DIGIT_ALL[parseInt(ch, 10)]; });
+      cols.push(best.mult);
+      cols.push(count === 4 ? 'gold' : 'brown');
+      if (count === 6) cols.push('brown');
+      return { value: best.value, cols: cols, exact: bestErr <= 1e-9 };
+    }
+
+    function formatDiffPct(bestValue, target) {
+      var diff = bestValue - target;
+      if (Math.abs(diff) <= target * 1e-9) return 'tasan';
+      var pct = (diff / target) * 100;
+      var abs = Math.abs(pct);
+      if (abs < 0.005) return 'alle 0,01 %';
+      return (diff > 0 ? '+' : '−') + trimZero(abs.toFixed(2)) + ' %';
+    }
+
+    function resistorSVG(count, cols, interactive) {
+      var isInteractive = interactive !== false;
       var layout = LAYOUTS[count];
       var roles = BAND_ROLES[count];
       var bandRects = '';
@@ -706,15 +803,21 @@
         var c = COLORS[key];
         var x = layout.centers[idx] - layout.width / 2;
         bandRects += '<rect x="' + x + '" y="40" width="' + layout.width + '" height="140" fill="' + c.hex + '"/>';
-        var nextKey = roles[idx].colors[(roles[idx].colors.indexOf(key) + 1) % roles[idx].colors.length];
-        var hx = layout.centers[idx] - layout.hit / 2;
-        var label = roles[idx].label + ': ' + c.name.toLowerCase() + '. Vaihda väriin ' + COLORS[nextKey].name.toLowerCase() + '.';
-        hitRects += '<g class="res-band" role="button" tabindex="0" data-band="' + idx + '" aria-label="' + esc(label) + '">' +
-          '<rect class="res-band__hit" x="' + hx + '" y="22" width="' + layout.hit + '" height="176" rx="8"/>' +
-          '</g>';
+        if (isInteractive) {
+          var nextKey = roles[idx].colors[(roles[idx].colors.indexOf(key) + 1) % roles[idx].colors.length];
+          var hx = layout.centers[idx] - layout.hit / 2;
+          var label = roles[idx].label + ': ' + c.name.toLowerCase() + '. Vaihda väriin ' + COLORS[nextKey].name.toLowerCase() + '.';
+          hitRects += '<g class="res-band" role="button" tabindex="0" data-band="' + idx + '" aria-label="' + esc(label) + '">' +
+            '<rect class="res-band__hit" x="' + hx + '" y="22" width="' + layout.hit + '" height="176" rx="8"/>' +
+            '</g>';
+        }
       });
 
-      return '<svg class="res-svg" viewBox="0 0 720 220" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Vastuksen kuva, ' + count + ' väriraitaa. Valitse värit alta tai napsauta raidetta.">' +
+      var svgLabel = isInteractive
+        ? 'Vastuksen kuva, ' + count + ' väriraitaa. Valitse värit alta tai napsauta raidetta.'
+        : 'Vastus: ' + count + ' raitaa, värit ' + colorNames(cols).join(', ') + '.';
+
+      return '<svg class="res-svg" viewBox="0 0 720 220" xmlns="http://www.w3.org/2000/svg" role="' + (isInteractive ? 'group' : 'img') + '" aria-label="' + esc(svgLabel) + '">' +
         '<defs>' +
           '<linearGradient id="resBodyGrad" x1="0" y1="0" x2="0" y2="1">' +
             '<stop offset="0" stop-color="#efe7d8"/><stop offset=".36" stop-color="#d9ccb7"/><stop offset=".7" stop-color="#b9aa92"/><stop offset="1" stop-color="#8c7d68"/>' +
@@ -741,31 +844,53 @@
           '</g>' +
           '<rect x="118" y="40" width="484" height="140" rx="68" fill="none" stroke="#1c1611" stroke-opacity=".4" stroke-width="1.2"/>' +
         '</g>' +
-        '<g class="res-svg__hits">' + hitRects + '</g>' +
+        (isInteractive ? '<g class="res-svg__hits">' + hitRects + '</g>' : '') +
       '</svg>';
     }
 
     var tabs = $$('.res-tab', tool);
+    var modeBtns = $$('.res-mode__btn', tool);
     var panel = $('#resPanel', tool);
     var figure = $('#resFigure', tool);
     var controls = $('#resControls', tool);
+    var hintEl = $('#resHint', tool);
     var valEl = $('#resValue', tool);
     var subEl = $('#resSub', tool);
     var rangeEl = $('#resRange', tool);
     var tempRow = $('#resTempRow', tool);
     var tempEl = $('#resTemp', tool);
     var formulaEl = $('#resFormula', tool);
+    var decodeResult = $('#resResult', tool);
+    var encodeResult = $('#resResultEncode', tool);
+    var encodeForm = $('#resEncode', tool);
+    var encodeInput = $('#resInput', tool);
+    var encodeError = $('#resEncodeError', tool);
+    var encLabel = $('#encLabel', tool);
+    var encValue = $('#encValue', tool);
+    var encSub = $('#encSub', tool);
+    var encColors = $('#encColors', tool);
+    var encInputEl = $('#encInput', tool);
+    var encDiff = $('#encDiff', tool);
+    var encTempRow = $('#encTempRow', tool);
+    var encTemp = $('#encTemp', tool);
+    var encFormula = $('#encFormula', tool);
     var statusEl = $('#resStatus', tool);
     var current = 4;
+    var calcMode = 'decode';
     var popTimer = null;
 
-    function popValue() {
-      if (reduceMotion || !valEl) return;
-      valEl.classList.remove('is-pop');
-      void valEl.offsetWidth;
-      valEl.classList.add('is-pop');
+    function popValue(el) {
+      el = el || valEl;
+      if (reduceMotion || !el) return;
+      if (valEl) valEl.classList.remove('is-pop');
+      if (encValue) encValue.classList.remove('is-pop');
+      void el.offsetWidth;
+      el.classList.add('is-pop');
       if (popTimer) window.clearTimeout(popTimer);
-      popTimer = window.setTimeout(function () { valEl.classList.remove('is-pop'); }, 340);
+      popTimer = window.setTimeout(function () {
+        if (valEl) valEl.classList.remove('is-pop');
+        if (encValue) encValue.classList.remove('is-pop');
+      }, 340);
     }
 
     function buildControls(count) {
@@ -775,7 +900,8 @@
         var options = role.colors.map(function (key) {
           return '<option value="' + key + '">' + esc(COLORS[key].name) + '</option>';
         }).join('');
-        var aria = role.aria ? ' aria-label="' + esc(role.aria) + '"' : '';
+        var helpId = 'resBandHelp' + idx;
+        var aria = ' aria-describedby="' + helpId + '"' + (role.aria ? ' aria-label="' + esc(role.aria) + '"' : '');
         return '<div class="res-field">' +
             '<div class="res-field__top">' +
               '<label class="res-field__label" for="resBand' + idx + '">' + esc(role.label) + '</label>' +
@@ -786,6 +912,7 @@
               '<select id="resBand' + idx + '" data-band="' + idx + '"' + aria + '>' + options + '</select>' +
               '<svg class="res-pick__chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
             '</div>' +
+            '<p class="res-field__help" id="' + helpId + '"></p>' +
           '</div>';
       }).join('');
 
@@ -794,27 +921,29 @@
         sel.value = picks[count][idx];
         sel.addEventListener('change', function () {
           picks[count][idx] = sel.value;
-          update();
+          updateDecode();
           popValue();
         });
       });
     }
 
-    function update() {
+    function updateDecode() {
       var count = current;
       var cols = picks[count];
       var roles = BAND_ROLES[count];
       var calc = calculate(count, cols);
 
-      figure.innerHTML = resistorSVG(count, cols);
+      figure.innerHTML = resistorSVG(count, cols, true);
 
       roles.forEach(function (role, idx) {
         var sel = $('#resBand' + idx, controls);
         var dot = $('#resBandDot' + idx, controls);
         var val = $('#resBandVal' + idx, controls);
+        var help = $('#resBandHelp' + idx, controls);
         if (sel) sel.value = cols[idx];
         if (dot) dot.style.background = COLORS[cols[idx]].hex;
         if (val) val.textContent = roleValue(role, cols[idx]);
+        if (help) help.textContent = roleHelp(role, cols[idx]);
       });
 
       valEl.textContent = formatOhm(calc.value);
@@ -830,6 +959,64 @@
       }
     }
 
+    function updateEncode() {
+      var count = current;
+      var raw = encodeInput ? encodeInput.value : '';
+      var trimmed = raw.trim();
+      var parsed = trimmed === '' ? null : parseResistance(raw);
+      var errorMsg = '';
+      if (trimmed !== '' && parsed === null) {
+        errorMsg = 'En tunnistanut arvoa. Kokeile esimerkiksi 4,7k, 4700 tai 220R.';
+      }
+      var match = null;
+      if (parsed !== null && !errorMsg) {
+        match = findClosestResistor(parsed, count);
+        if (!match) {
+          var lim = bandLimits(count);
+          errorMsg = 'Arvo on ' + count + ' raidan alueen ulkopuolella (' + formatOhm(lim.min) + ' – ' + formatOhm(lim.max) + ').';
+        }
+      }
+
+      encodeInput.setAttribute('aria-invalid', errorMsg ? 'true' : 'false');
+      encodeError.textContent = errorMsg;
+      encodeError.hidden = !errorMsg;
+
+      if (match) {
+        var cols = match.cols;
+        var calc = calculate(count, cols);
+        var diffText = formatDiffPct(match.value, parsed);
+        figure.innerHTML = resistorSVG(count, cols, false);
+        encodeResult.classList.remove('is-empty');
+        if (encLabel) encLabel.textContent = diffText === 'tasan' ? 'Vastus' : 'Lähin vastus';
+        encValue.textContent = formatOhm(calc.value);
+        encSub.textContent = calc.tolText + ' · ' + calc.tolName;
+        encColors.textContent = colorNames(cols).join(' · ');
+        encInputEl.textContent = formatOhm(parsed);
+        encDiff.textContent = diffText;
+        encTempRow.hidden = count !== 6;
+        if (count === 6) encTemp.textContent = calc.temp + ' ppm/K · ' + calc.tempName;
+        encFormula.textContent = calc.formula;
+        if (statusEl) {
+          statusEl.textContent = 'Tulos: ' + (diffText === 'tasan' ? '' : 'lähin vastus ') + formatOhm(calc.value) + ' ' + calc.tolText +
+            ', värit ' + colorNames(cols).join(', ') +
+            (diffText === 'tasan' ? '.' : '. Ero pyyntöön ' + diffText + '.');
+        }
+      } else {
+        encodeResult.classList.add('is-empty');
+        if (encLabel) encLabel.textContent = 'Vastus';
+        figure.innerHTML = '<p class="res-placeholder">' + (errorMsg ? 'Tarkista syöte.' : 'Kirjoita resistanssi, niin piirrän vastuksen.') + '</p>';
+        encValue.textContent = '–';
+        encSub.textContent = '';
+        encColors.textContent = '–';
+        encInputEl.textContent = '–';
+        encDiff.textContent = '–';
+        encTempRow.hidden = true;
+        encTemp.textContent = '';
+        encFormula.textContent = '–';
+        if (statusEl) statusEl.textContent = '';
+      }
+    }
+
     function cycleBand(idx) {
       var count = current;
       var role = BAND_ROLES[count][idx];
@@ -837,7 +1024,7 @@
       var cols = picks[count];
       var pos = role.colors.indexOf(cols[idx]);
       cols[idx] = role.colors[(pos + 1) % role.colors.length];
-      update();
+      updateDecode();
       popValue();
       var again = figure.querySelector('.res-band[data-band="' + idx + '"]');
       if (again && again.focus) {
@@ -868,7 +1055,33 @@
       cycleBand(parseInt(band.getAttribute('data-band'), 10));
     });
 
-    function setMode(count, silent) {
+    function setCalcMode(mode) {
+      calcMode = mode === 'encode' ? 'encode' : 'decode';
+      var isEncode = calcMode === 'encode';
+      modeBtns.forEach(function (btn) {
+        var on = btn.getAttribute('data-mode') === calcMode;
+        btn.classList.toggle('is-active', on);
+        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      if (controls) controls.hidden = isEncode;
+      if (encodeForm) encodeForm.hidden = !isEncode;
+      if (decodeResult) decodeResult.hidden = isEncode;
+      if (encodeResult) encodeResult.hidden = !isEncode;
+      if (hintEl) {
+        hintEl.textContent = isEncode
+          ? 'Kirjoita resistanssi, niin laskuri valitsee värit'
+          : 'Klikkaa raidetta tai valitse väri alta';
+      }
+      if (isEncode) {
+        updateEncode();
+        popValue(encValue);
+      } else {
+        updateDecode();
+        popValue(valEl);
+      }
+    }
+
+    function setBandCount(count, silent) {
       var n = parseInt(count, 10);
       if (!BAND_ROLES[n]) n = 4;
       current = n;
@@ -880,13 +1093,24 @@
         if (on && panel) panel.setAttribute('aria-labelledby', tab.id);
       });
       buildControls(n);
-      update();
-      if (!silent) popValue();
+      if (calcMode === 'encode') {
+        updateEncode();
+        if (!silent) popValue(encValue);
+      } else {
+        updateDecode();
+        if (!silent) popValue(valEl);
+      }
     }
+
+    modeBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        setCalcMode(btn.getAttribute('data-mode'));
+      });
+    });
 
     tabs.forEach(function (tab, idx) {
       tab.addEventListener('click', function () {
-        setMode(tab.getAttribute('data-bands'));
+        setBandCount(tab.getAttribute('data-bands'));
       });
       tab.addEventListener('keydown', function (e) {
         var next = null;
@@ -897,11 +1121,24 @@
         if (next === null) return;
         e.preventDefault();
         tabs[next].focus();
-        setMode(tabs[next].getAttribute('data-bands'));
+        setBandCount(tabs[next].getAttribute('data-bands'));
       });
     });
 
-    setMode(4, true);
+    if (encodeForm) {
+      encodeForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        updateEncode();
+        popValue(encValue);
+      });
+    }
+    if (encodeInput) {
+      encodeInput.addEventListener('input', function () {
+        if (calcMode === 'encode') updateEncode();
+      });
+    }
+
+    setBandCount(4, true);
   })();
 
   /* ======================================================================

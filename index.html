@@ -527,17 +527,23 @@
       <div class="container">
         <div class="section-head">
           <h2 class="section-title">Vastuslaskuri</h2>
-          <p class="section-lead">Vastuksen arvo selviää väriraidoista. Valitse raitojen määrä ja värit, niin laskuri näyttää resistanssin, toleranssin ja sallitun vaihteluvälin.</p>
+          <p class="section-lead">Vastuksen arvo selviää väriraidoista. Voit myös kirjoittaa haluamasi resistanssin, niin laskuri valitsee värit puolestasi.</p>
         </div>
 
         <div class="res-sheet" id="resCalculator">
+          <div class="res-mode-row">
+            <div class="res-mode" role="group" aria-label="Laskurin toiminto">
+              <button class="res-mode__btn is-active" type="button" data-mode="decode" aria-pressed="true">Väreistä arvo</button>
+              <button class="res-mode__btn" type="button" data-mode="encode" aria-pressed="false">Arvosta värit</button>
+            </div>
+          </div>
           <div class="res-sheet__bar">
             <div class="res-tabs" role="tablist" aria-label="Vastuksen väriraitojen määrä">
               <button class="res-tab is-active" type="button" role="tab" id="res-tab-4" data-bands="4" aria-selected="true" aria-controls="resPanel" tabindex="0">4 raitaa</button>
               <button class="res-tab" type="button" role="tab" id="res-tab-5" data-bands="5" aria-selected="false" aria-controls="resPanel" tabindex="-1">5 raitaa</button>
               <button class="res-tab" type="button" role="tab" id="res-tab-6" data-bands="6" aria-selected="false" aria-controls="resPanel" tabindex="-1">6 raitaa</button>
             </div>
-            <span class="res-sheet__hint">Klikkaa raidetta tai valitse väri alta</span>
+            <span class="res-sheet__hint" id="resHint">Klikkaa raidetta tai valitse väri alta</span>
           </div>
 
           <div class="res-panel" id="resPanel" role="tabpanel" aria-labelledby="res-tab-4">
@@ -578,9 +584,50 @@
                   </div>
                 </dl>
               </div>
+
+              <div class="res-result" id="resResultEncode" hidden>
+                <p class="res-result__label" id="encLabel">Vastus</p>
+                <p class="res-result__value" id="encValue">4,7 kΩ</p>
+                <p class="res-result__sub" id="encSub">±5 % · kulta</p>
+                <dl class="res-meta">
+                  <div class="res-meta__row">
+                    <dt>Värit</dt>
+                    <dd id="encColors">keltainen · violetti · punainen · kulta</dd>
+                  </div>
+                  <div class="res-meta__row">
+                    <dt>Kirjoitit</dt>
+                    <dd id="encInput">4,7 kΩ</dd>
+                  </div>
+                  <div class="res-meta__row">
+                    <dt>Ero pyyntöön</dt>
+                    <dd id="encDiff">tasan</dd>
+                  </div>
+                  <div class="res-meta__row" id="encTempRow" hidden>
+                    <dt>Lämpötilakerroin</dt>
+                    <dd id="encTemp"></dd>
+                  </div>
+                  <div class="res-meta__row">
+                    <dt>Laskukaava</dt>
+                    <dd id="encFormula">47 × 10² Ω = 4,7 kΩ</dd>
+                  </div>
+                </dl>
+              </div>
             </div>
 
             <div class="res-controls" id="resControls" data-bands="4" role="group" aria-label="Väriraitojen valinnat"></div>
+
+            <form class="res-encode" id="resEncode" novalidate hidden>
+              <div class="res-encode__field">
+                <label class="res-encode__label" for="resInput">Resistanssi</label>
+                <div class="res-encode__row">
+                  <input class="res-input" id="resInput" name="resistance" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="4,7k" aria-describedby="resInputHelp resEncodeError">
+                  <button class="btn btn--primary res-encode__submit" type="submit">Näytä värit</button>
+                </div>
+              </div>
+              <p class="res-encode__help" id="resInputHelp">Kirjoita arvo muodossa <strong>4,7k</strong>, <strong>4700</strong>, <strong>220R</strong> tai <strong>1M</strong>. 4 raitaa antaa ±5 % vastuksen, 5 ja 6 raitaa ±1 %.</p>
+              <p class="res-encode__error" id="resEncodeError" role="alert" hidden></p>
+            </form>
+
             <span class="sr-only" id="resStatus" role="status" aria-live="polite"></span>
           </div>
         </div>
