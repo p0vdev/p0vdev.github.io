@@ -15,10 +15,7 @@ Oma verkkoportfolio ja CV Roope Harjulle (p0vdev). Sivu on toteutettu HTML:llä,
 
 - **Hero** – nimi isolla Hanken Grotesk -otsikolla ja interaktiivinen CornePSP-keymap-arkki. Keymap vaihtaa kerrosta (BASE → ALT → ALT+ → NAV → FN) automaattisesti ja pysähtyy, kun hiiri tai fokus osuu arkille. Kerrospainikkeilla voit selata kerrokset itse.
 - **Profiili** – lyhyt esittely ja tietolista: tämänhetkinen projekti, opinnot, sijainti ja GitHub.
-- **Projektit** – kaksi kategoriaa:
-  - **Ohjelmistoa lähellä rautaa**: CornePSP ja Speden Peli.
-  - **Pelkkää ohjelmistoa**: Kaari & Akseli -konseptisivusto.
-  - Alleviivatut suodatinpainikkeet näyttävät kaikki tai vain toisen kategorian. Projektit esitetään riveinä, joissa kuva ja teksti vuorottelevat.
+- **Projektit** – **Ohjelmistoa lähellä rautaa**: CornePSP ja Speden Peli. Projektit esitetään riveinä, joissa kuva ja teksti vuorottelevat.
 - **CornePSP** – oma kärkiprojektiosio:
   - kuvagalleria (OpenSCAD-renderit) ja lightbox
   - signaaliketju: oikea puoli (SAADC + 24 kytkintä) → BLE-split → vasen puoli (keymap + OLED) → tietokone
@@ -39,17 +36,10 @@ Oma verkkoportfolio ja CV Roope Harjulle (p0vdev). Sivu on toteutettu HTML:llä,
 ├── index.html                     # Koko etusivu
 ├── assets/
 │   ├── css/style.css              # Grafiitti & kupari -teema, komponentit, responsiivisuus, animaatiot
-│   ├── js/main.js                 # Navigaatio, keymap-renderöijä, suodatin, galleria, lightbox, kopiointi, vastuslaskuri
+│   ├── js/main.js                 # Navigaatio, keymap-renderöijä, galleria, lightbox, kopiointi, vastuslaskuri
 │   └── img/
 │       ├── favicon.svg            # Split-näppäimistön logo
-│       ├── corne-*.png            # CornePSP v2 -renderit (OpenSCAD)
-│       └── kaari-preview.jpg      # Kuvakaappaus Kaari & Akseli -demosta
-└── projects/
-    └── kaari-akseli/              # Kaari & Akseli -konseptisivuston live-demo
-        ├── index.html
-        ├── css/style.css
-        ├── js/main.js
-        └── assets/favicon.svg
+│       └── corne-*.png            # CornePSP v2 -renderit (OpenSCAD)
 ```
 
 ## Kehitys ja päivitys
@@ -59,7 +49,7 @@ Sivu on täysin staattinen, joten riittää avata `index.html` selaimessa tai ta
 Hyödyllisiä muokkauskohtia:
 
 - **Värit, fontit ja mitat:** `assets/css/style.css` → `:root`-muuttujat (`--copper`, `--sage`, `--bg`, `--surface`, `--font-display`, `--font-body`, `--font-mono`). Hanken Grotesk ladataan `index.html`:n Google Fonts -linkistä; `--font-mono` on järjestelmän monospace-pino.
-- **Projektirivit ja tekstit:** `index.html` (kategoriat `data-category="hardware"` ja `data-category="software"`; rivit `.proj`-luokalla).
+- **Projektirivit ja tekstit:** `index.html` (rivit `.proj`-luokalla).
 - **CornePSP-keymap:** `assets/js/main.js` → `LAYERS`-olio (BASE, ALT, ALT+, NAV, FN). Jokainen kerros on visualisessa järjestyksessä: kolme ensimmäistä riviä 14 näppäintä (vasen 7 + oikea 7, peilattu puolisko) ja alakerta `{ left, right }` sarakkeisiin 0, 1, 5 ja 6. Vasemmalla järjestys on `Ctrl, Alt, Win, Space` ja oikealla `JOY, Nav, Bksp, Enter` – oikean puolen c6 = `JOY` on siis sisin sarake ja c0 = Enter uloin. Merkinnät:
   - tavallinen näppäin: `"Q"`
   - kerrosnäppäin (kupari): `"^Alt"`, `"^Nav"`, `"^Alt+"`, `"^FN"`
@@ -78,7 +68,7 @@ Hyödyllisiä muokkauskohtia:
 
 ## Kuvien alkuperä
 
-CornePSP-kuvat ovat projektin omasta OpenSCAD-mallista (`cornepsp_v2.scad`) renderöityjä preview-kuvia, jotka on rajattu ja skaalattu verkkoa varten. Kaari & Akseli -kuvakaappaus on otettu `projects/kaari-akseli/`-demosta.
+CornePSP-kuvat ovat projektin omasta OpenSCAD-mallista (`cornepsp_v2.scad`) renderöityjä preview-kuvia, jotka on rajattu ja skaalattu verkkoa varten.
 
 ---
 

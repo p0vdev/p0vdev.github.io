@@ -1,7 +1,7 @@
 /* ==========================================================================
    Roope Harju – p0vdev.github.io
    Vanilla-JavaScript: navigaatio, headerin tila, mobiilivalikko,
-   CornePSP-keymapin SVG-piirto, projektisuodatin, galleria/lightbox,
+   CornePSP-keymapin SVG-piirto, galleria/lightbox,
    sähköpostin kopiointi ja vastuslaskuri. Ei riippuvuuksia.
    ========================================================================== */
 (function () {
@@ -391,33 +391,7 @@
   }
 
   /* ======================================================================
-     4. Projektien kategoriasuodatin
-     ====================================================================== */
-  var filterBtns = $$('.filter-btn');
-  var projGroups = $$('.proj-group');
-  filterBtns.forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var filter = btn.getAttribute('data-filter');
-      filterBtns.forEach(function (b) {
-        var on = b === btn;
-        b.classList.toggle('is-active', on);
-        b.setAttribute('aria-pressed', on ? 'true' : 'false');
-      });
-      projGroups.forEach(function (group) {
-        var show = filter === 'all' || group.getAttribute('data-category') === filter;
-        group.classList.toggle('is-hidden', !show);
-        group.classList.remove('is-entering');
-        if (show && !reduceMotion) {
-          void group.offsetWidth;
-          group.classList.add('is-entering');
-        }
-      });
-      updateScrollUI();
-    });
-  });
-
-  /* ======================================================================
-     5. CornePSP-galleria & lightbox
+     4. CornePSP-galleria & lightbox
      ====================================================================== */
   var GALLERY = [
     {
@@ -525,7 +499,7 @@
   })();
 
   /* ======================================================================
-     6. Sähköpostin kopiointi
+     5. Sähköpostin kopiointi
      ====================================================================== */
   var copyBtn = $('#copyEmail');
   if (copyBtn) {
@@ -579,7 +553,7 @@
   }
 
   /* ======================================================================
-     7. Vastuslaskuri: värikoodeista ohmiarvoksi (4, 5 ja 6 raitaa)
+     6. Vastuslaskuri: värikoodeista ohmiarvoksi (4, 5 ja 6 raitaa)
      ====================================================================== */
   (function initResistorCalculator() {
     var tool = $('#resCalculator');
@@ -1142,7 +1116,7 @@
   })();
 
   /* ======================================================================
-     8. Alatunnisteen vuosi
+     7. Alatunnisteen vuosi
      ====================================================================== */
   var yearEl = $('#year');
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
