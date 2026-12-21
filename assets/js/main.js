@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Roope Harju – p0vdev.github.io
+   Roope Harju – roopeharju.cv
    Vanilla-JavaScript: navigaatio, headerin tila, mobiilivalikko,
    CornePSP-keymapin SVG-piirto, galleria/lightbox,
    sähköpostin kopiointi ja vastuslaskuri. Ei riippuvuuksia.

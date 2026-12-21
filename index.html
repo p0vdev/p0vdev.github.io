@@ -4,16 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Roope Harju – CV ja portfolio</title>
-  <meta name="description" content="Roope Harjun CV ja portfolio: projektit, CornePSP-näppäimistö, osaaminen ja vastuslaskuri.">
+  <meta name="description" content="Roope Harjun CV ja portfolio: projektit, CornePSP-näppäimistö, LocalMesh-tekoälyreititin, osaaminen ja vastuslaskuri.">
   <meta name="author" content="Roope Harju">
   <meta name="theme-color" content="#171513">
   <meta property="og:title" content="Roope Harju – CV ja portfolio">
-  <meta property="og:description" content="Roope Harjun projektit ja CV: CornePSP, Speden Peli ja vastuslaskuri.">
+  <meta property="og:description" content="Roope Harjun projektit ja CV: CornePSP, LocalMesh, Speden Peli ja vastuslaskuri.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://p0vdev.github.io/">
-  <meta property="og:image" content="https://p0vdev.github.io/assets/img/corne-eye.png">
+  <meta property="og:url" content="https://roopeharju.cv/">
+  <meta property="og:image" content="https://roopeharju.cv/assets/img/corne-eye.png">
   <meta property="og:locale" content="fi_FI">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://roopeharju.cv/">
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -85,7 +86,7 @@
       <div class="container hero__inner">
         <div class="hero__copy">
           <h1 class="hero__title">Roope Harju</h1>
-          <p class="hero__lead">Opiskelen tieto- ja viestintätekniikkaa ja teen kaikenlaista verkkosivuista sulautettuun ohjelmistoon. Viimeisin oma projektini on <strong>CornePSP</strong>: langaton split-näppäimistö ZMK-firmwarella ja PSP-tatilla.</p>
+          <p class="hero__lead">Opiskelen tieto- ja viestintätekniikkaa ja teen kaikenlaista verkkosivuista sulautettuun ohjelmistoon ja tekoälytyökaluihin. Viimeisimpiä omia projektejani ovat <strong>CornePSP</strong> – langaton split-näppäimistö ZMK-firmwarella ja PSP-tatilla – sekä <strong>LocalMesh</strong>, paikallisesti ajettava tekoälyreititin ja agenttialusta.</p>
           <div class="hero__actions">
             <a class="btn btn--primary btn--lg" href="#projektit">
               Katso projektit
@@ -129,14 +130,14 @@
           <div class="about__copy">
             <h2 class="section-title">Profiili</h2>
             <p class="section-lead">Olen Roope Harju, tieto- ja viestintätekniikan opiskelija Suomesta. Opin parhaiten tekemällä itse: useimmat projektini ovat alkaneet jostain, mitä halusin kokeilla tai mitä en vielä osannut.</p>
-            <p class="about__text">Minua kiinnostaa eniten se, missä ohjelmisto ja fyysinen laite kohtaavat. Siksi projektit ovat usein sekoitus koodia, elektroniikkaa ja 3D-tulostusta. CornePSP on tällä hetkellä se, johon käytän eniten aikaa.</p>
+            <p class="about__text">Minua kiinnostaa eniten se, missä ohjelmisto ja fyysinen laite kohtaavat – ja toisaalta se, miten tekoälytyökalut saadaan toimimaan omilla ehdoilla paikallisesti. Siksi projektit ovat usein sekoitus koodia, elektroniikkaa ja 3D-tulostusta. CornePSP ja LocalMesh ovat tällä hetkellä ne, joihin käytän eniten aikaa.</p>
           </div>
 
           <aside class="facts" aria-label="Lyhyesti">
             <dl class="facts__list">
               <div class="facts__row">
                 <dt>Tällä hetkellä</dt>
-                <dd>CornePSP v2</dd>
+                <dd>CornePSP v2 ja LocalMesh</dd>
               </div>
               <div class="facts__row">
                 <dt>Opinnot</dt>
@@ -161,7 +162,202 @@
       <div class="container">
         <div class="section-head">
           <h2 class="section-title">Projektit</h2>
-          <p class="section-lead">Projektit, joissa koodi ja rauta kohtaavat.</p>
+          <p class="section-lead">Projektit ohjelmistosta rautaan ja tekoälytyökaluihin.</p>
+        </div>
+
+        <!-- ===== Tekoäly ja ohjelmisto ===== -->
+        <div class="proj-group proj-group--sage">
+          <div class="group-head">
+            <div class="group-head__title">
+              <h3><span class="group-dot" aria-hidden="true"></span>Ohjelmistoa ja tekoälyä</h3>
+            </div>
+            <p>Projektit, joissa koodi, työkalut ja mallit toimivat yhdessä.</p>
+          </div>
+
+          <div class="proj-list">
+            <!-- LocalMesh -->
+            <article class="proj">
+              <div class="proj__media media--mesh">
+                <svg class="mesh-art" viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Kaavio LocalMeshista: OpenAI- ja Anthropic-asiakkaat sekä chat-agentti kulkevat LocalMesh-reitittimen kautta providereihin. Reitittimen sisällä ovat kill switch, proxy, agenttiajo, MCP, ajastin, SQLite-tietokanta ja SSE-tapahtumat. Python-työntekijä ajaa hiekkalaatikon workspacea, ja jokainen pyyntö kirjataan lokiin.">
+                  <defs>
+                    <linearGradient id="meshRouter" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="#26211c"/><stop offset="1" stop-color="#181512"/>
+                    </linearGradient>
+                    <radialGradient id="meshGlow" cx="50%" cy="50%" r="50%">
+                      <stop offset="0" stop-color="#d98e5a" stop-opacity=".2"/><stop offset="1" stop-color="#d98e5a" stop-opacity="0"/>
+                    </radialGradient>
+                  </defs>
+                  <ellipse cx="320" cy="160" rx="280" ry="150" fill="url(#meshGlow)"/>
+
+                  <!-- taustan jäljet -->
+                  <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5">
+                    <path d="M8 60H24" stroke="rgba(157,184,171,.3)"/>
+                    <path d="M8 114H24" stroke="rgba(157,184,171,.18)"/>
+                    <path d="M8 168H24" stroke="rgba(157,184,171,.3)"/>
+                    <path d="M616 60H632" stroke="rgba(217,142,90,.32)"/>
+                    <path d="M616 114H632" stroke="rgba(217,142,90,.18)"/>
+                    <path d="M616 168H632" stroke="rgba(217,142,90,.32)"/>
+                  </g>
+                  <g fill="rgba(157,184,171,.55)">
+                    <circle cx="8" cy="60" r="2.2"/><circle cx="8" cy="114" r="2.2"/><circle cx="8" cy="168" r="2.2"/>
+                  </g>
+                  <g fill="rgba(217,142,90,.6)">
+                    <circle cx="632" cy="60" r="2.2"/><circle cx="632" cy="114" r="2.2"/><circle cx="632" cy="168" r="2.2"/>
+                  </g>
+
+                  <!-- sarakeotsikot -->
+                  <text x="24" y="26" class="mesh-txt mesh-txt--label">ASIAKKAAT</text>
+                  <text x="468" y="26" class="mesh-txt mesh-txt--label">PROVIDERIT</text>
+
+                  <!-- asiakkaat -->
+                  <g>
+                    <rect x="24" y="38" width="148" height="44" rx="8" fill="#1d1815" stroke="rgba(240,234,224,.16)" stroke-width="1.2"/>
+                    <circle cx="42" cy="60" r="4.2" fill="rgba(157,184,171,.18)"/>
+                    <circle cx="42" cy="60" r="1.9" fill="#9db8ab"/>
+                    <text x="54" y="63.5" class="mesh-txt">OpenAI-asiakas</text>
+                  </g>
+                  <g>
+                    <rect x="24" y="92" width="148" height="44" rx="8" fill="#1d1815" stroke="rgba(240,234,224,.16)" stroke-width="1.2"/>
+                    <circle cx="42" cy="114" r="4.2" fill="rgba(157,184,171,.18)"/>
+                    <circle cx="42" cy="114" r="1.9" fill="#9db8ab"/>
+                    <text x="54" y="117.5" class="mesh-txt">Anthropic-asiakas</text>
+                  </g>
+                  <g>
+                    <rect x="24" y="146" width="148" height="44" rx="8" fill="#1d1815" stroke="rgba(240,234,224,.16)" stroke-width="1.2"/>
+                    <circle cx="42" cy="168" r="4.2" fill="rgba(157,184,171,.18)"/>
+                    <circle cx="42" cy="168" r="1.9" fill="#9db8ab"/>
+                    <text x="54" y="171.5" class="mesh-txt">Chat · agentti</text>
+                  </g>
+
+                  <!-- yhteydet asiakkaista reitittimeen -->
+                  <g fill="none" stroke="rgba(157,184,171,.55)" stroke-width="1.4">
+                    <path d="M172 60H192"/>
+                    <path d="M172 114H192"/>
+                    <path d="M172 168H192"/>
+                  </g>
+                  <g fill="rgba(157,184,171,.68)">
+                    <path d="M192 56.5L196 60L192 63.5Z"/>
+                    <path d="M192 110.5L196 114L192 117.5Z"/>
+                    <path d="M192 164.5L196 168L192 171.5Z"/>
+                  </g>
+
+                  <!-- reititin -->
+                  <rect x="196" y="41" width="248" height="236" rx="12" fill="#0a0806" opacity=".55"/>
+                  <rect x="196" y="38" width="248" height="236" rx="12" fill="url(#meshRouter)" stroke="rgba(217,142,90,.55)" stroke-width="1.4"/>
+                  <text x="210" y="58" class="mesh-txt mesh-txt--title">LOCALMESH ROUTER</text>
+                  <text x="430" y="58" text-anchor="end" class="mesh-txt mesh-txt--accent">:4000</text>
+                  <path d="M210 69H430" stroke="rgba(240,234,224,.12)" stroke-width="1"/>
+
+                  <!-- kill switch -->
+                  <rect x="210" y="78" width="220" height="48" rx="8" fill="rgba(217,142,90,.09)" stroke="rgba(217,142,90,.45)" stroke-width="1.2"/>
+                  <text x="222" y="99" class="mesh-txt mesh-txt--strong mesh-txt--accent">KILL SWITCH</text>
+                  <text x="222" y="114" class="mesh-txt mesh-txt--tiny">pysäyttää myös striimit</text>
+                  <rect x="382" y="92" width="36" height="20" rx="10" fill="#171412" stroke="rgba(157,184,171,.65)" stroke-width="1.2"/>
+                  <circle cx="392" cy="102" r="6.4" fill="#9db8ab"/>
+
+                  <!-- moduulit -->
+                  <g fill="#1a1613" stroke="rgba(240,234,224,.13)" stroke-width="1.1">
+                    <rect x="210" y="136" width="50" height="34" rx="7"/>
+                    <rect x="266" y="136" width="50" height="34" rx="7"/>
+                    <rect x="322" y="136" width="50" height="34" rx="7"/>
+                    <rect x="378" y="136" width="50" height="34" rx="7"/>
+                  </g>
+                  <g text-anchor="middle" class="mesh-txt mesh-txt--chip">
+                    <text x="235" y="157">PROXY</text>
+                    <text x="291" y="157">AGENTTI</text>
+                    <text x="347" y="157">MCP</text>
+                    <text x="403" y="157">CRON</text>
+                  </g>
+
+                  <!-- tietokanta ja SSE -->
+                  <rect x="210" y="180" width="220" height="66" rx="8" fill="#15120f" stroke="rgba(240,234,224,.12)" stroke-width="1.1"/>
+                  <path d="M342 189V237" stroke="rgba(240,234,224,.1)" stroke-width="1"/>
+                  <g>
+                    <path d="M218.5 194v22c0 2.3 4.3 4.2 9.5 4.2s9.5-1.9 9.5-4.2v-22" fill="#1a1613" stroke="rgba(157,184,171,.6)" stroke-width="1.2"/>
+                    <ellipse cx="228" cy="194" rx="9.5" ry="4.2" fill="#201b17" stroke="rgba(157,184,171,.6)" stroke-width="1.2"/>
+                    <path d="M218.5 201.5c0 2.3 4.3 4.2 9.5 4.2s9.5-1.9 9.5-4.2" fill="none" stroke="rgba(157,184,171,.42)" stroke-width="1.1"/>
+                  </g>
+                  <text x="246" y="200" class="mesh-txt mesh-txt--strong">SQLite · WAL</text>
+                  <text x="246" y="214" class="mesh-txt mesh-txt--tiny">localmesh.sqlite</text>
+                  <text x="246" y="228" class="mesh-txt mesh-txt--tiny">pyynnöt · chat · audit</text>
+                  <text x="352" y="200" class="mesh-txt mesh-txt--strong mesh-txt--sage">SSE</text>
+                  <text x="352" y="214" class="mesh-txt mesh-txt--tiny">/api/events</text>
+                  <text x="352" y="228" class="mesh-txt mesh-txt--tiny">live-tila UI:hin</text>
+
+                  <!-- providerit -->
+                  <g>
+                    <rect x="468" y="38" width="148" height="44" rx="8" fill="#1d1815" stroke="rgba(240,234,224,.16)" stroke-width="1.2"/>
+                    <circle cx="486" cy="60" r="4.2" fill="rgba(157,184,171,.18)"/>
+                    <circle cx="486" cy="60" r="1.9" fill="#9db8ab"/>
+                    <text x="498" y="63.5" class="mesh-txt">OpenCode Go</text>
+                  </g>
+                  <g>
+                    <rect x="468" y="92" width="148" height="44" rx="8" fill="#1d1815" stroke="rgba(240,234,224,.16)" stroke-width="1.2"/>
+                    <circle cx="486" cy="114" r="4.2" fill="rgba(157,184,171,.18)"/>
+                    <circle cx="486" cy="114" r="1.9" fill="#9db8ab"/>
+                    <text x="498" y="117.5" class="mesh-txt">OpenRouter</text>
+                  </g>
+                  <g>
+                    <rect x="468" y="146" width="148" height="44" rx="8" fill="#1d1815" stroke="rgba(240,234,224,.16)" stroke-width="1.2"/>
+                    <circle cx="486" cy="168" r="4.2" fill="rgba(157,184,171,.18)"/>
+                    <circle cx="486" cy="168" r="1.9" fill="#9db8ab"/>
+                    <text x="498" y="171.5" class="mesh-txt">Command Code GOAT</text>
+                  </g>
+
+                  <!-- yhteydet reitittimestä providereihin -->
+                  <g fill="none" stroke="rgba(217,142,90,.6)" stroke-width="1.4">
+                    <path d="M444 60H466"/>
+                    <path d="M444 114H466"/>
+                    <path d="M444 168H466"/>
+                  </g>
+                  <g fill="rgba(217,142,90,.72)">
+                    <path d="M466 56.5L470 60L466 63.5Z"/>
+                    <path d="M466 110.5L470 114L466 117.5Z"/>
+                    <path d="M466 164.5L470 168L466 171.5Z"/>
+                  </g>
+
+                  <!-- python worker -->
+                  <rect x="468" y="214" width="148" height="60" rx="9" fill="#171411" stroke="rgba(157,184,171,.42)" stroke-width="1.3" stroke-dasharray="5 4"/>
+                  <text x="486" y="233" class="mesh-txt mesh-txt--strong mesh-txt--sage">PYTHON WORKER</text>
+                  <text x="486" y="249" class="mesh-txt mesh-txt--tiny">hiekkalaatikko</text>
+                  <text x="486" y="263" class="mesh-txt mesh-txt--tiny">/workspace · ei avaimia</text>
+                  <path d="M444 244H468" fill="none" stroke="rgba(157,184,171,.5)" stroke-width="1.3" stroke-dasharray="3 4"/>
+
+                  <!-- pyyntöloki -->
+                  <rect x="24" y="306" width="592" height="60" rx="9" fill="#161310" stroke="rgba(240,234,224,.12)" stroke-width="1.1"/>
+                  <text x="40" y="340" class="mesh-txt mesh-txt--label">JOKAINEN PYYNTÖ LOKIIN</text>
+                  <g fill="#1c1815" stroke="rgba(240,234,224,.12)" stroke-width="1">
+                    <rect x="260" y="322" width="58" height="28" rx="6"/>
+                    <rect x="326" y="322" width="44" height="28" rx="6"/>
+                    <rect x="378" y="322" width="54" height="28" rx="6"/>
+                    <rect x="440" y="322" width="44" height="28" rx="6"/>
+                    <rect x="492" y="322" width="40" height="28" rx="6"/>
+                  </g>
+                  <g text-anchor="middle" class="mesh-txt mesh-txt--chip">
+                    <text x="289" y="339">provider</text>
+                    <text x="348" y="339">malli</text>
+                    <text x="405" y="339">tokenit</text>
+                    <text x="462" y="339">kesto</text>
+                    <text x="512" y="339">tila</text>
+                  </g>
+                  <text x="600" y="340" text-anchor="end" class="mesh-txt mesh-txt--tiny mesh-txt--sage">SQLite</text>
+                </svg>
+              </div>
+              <div class="proj__body">
+                <h3 class="proj__title">LocalMesh</h3>
+                <p class="proj__text">Oma paikallisesti ajettava tekoälyreititin ja agenttialusta. LocalMesh asettuu OpenAI- ja Anthropic-yhteensopivien asiakkaiden eteen: kaikki mallit löytyvät yhdestä päätepisteestä, jokainen pyyntö kirjataan SQLiteen ja koko aluetta ohjataan selainkäyttöliittymästä.</p>
+                <ul class="proj__bullets">
+                  <li>Pysyvä kill switch katkaisee liikenteen välittömästi ja keskeyttää myös keskeneräiset striimaukset. Päiväkohtainen token-raja voi laukaista sen automaattisesti.</li>
+                  <li>Agenttiajo yhdistää MCP-työkalut (GitHub, Tavily), taidot, alagentit ja hyväksyntäpolitiikat: kirjoittavat työkalut odottavat lupaa ja jokainen kutsu kirjataan audit-lokiin.</li>
+                  <li>Ajastin, muistiinpanot ja liitteet, paikallinen workspace sekä hiekkalaatikossa ajettava shell. Varmuuskopiointi, palautus ja watchdog pyörivät WSL2:n systemd-ajastimilla.</li>
+                </ul>
+                <p class="proj__specs"><span>TypeScript</span><i aria-hidden="true">·</i><span>React</span><i aria-hidden="true">·</i><span>Hono</span><i aria-hidden="true">·</i><span>SQLite</span><i aria-hidden="true">·</i><span>Docker Compose</span><i aria-hidden="true">·</i><span>MCP</span><i aria-hidden="true">·</i><span>Python</span></p>
+                <div class="proj__foot">
+                  <span class="proj__meta">Oma projekti · Paikallisesti ajettava · pnpm-monorepo</span>
+                </div>
+              </div>
+            </article>
+          </div>
         </div>
 
         <!-- ===== Projektit ===== -->
@@ -458,15 +654,19 @@
         <div class="skill-rows">
           <div class="skill-row">
             <h3>Kielet</h3>
-            <p>C, C++, Java, JavaScript, HTML, CSS, PowerShell, OpenSCAD, Devicetree</p>
+            <p>C, C++, Java, JavaScript, TypeScript, Python, HTML, CSS, SQL, PowerShell, OpenSCAD, Devicetree</p>
           </div>
           <div class="skill-row">
             <h3>Sulautettu</h3>
             <p>ZMK, Zephyr, Arduino, nice!nano v2, nRF52840, LVGL, SAADC, GPIO-matrisit, BLE HID, USB</p>
           </div>
           <div class="skill-row">
+            <h3>Tekoäly ja agentit</h3>
+            <p>LLM-reititys ja proxyt (OpenAI, Anthropic), MCP-työkalut, agenttiajo, työkaluhyväksynnät ja audit-loki, taidot, ajastetut agenttitehtävät, SSE-tapahtumavirrat</p>
+          </div>
+          <div class="skill-row">
             <h3>Ohjelmointi ja työkalut</h3>
-            <p>Git, GitHub Actions, CMake, Qt, Canvas / SVG, saavutettavuus, responsiivinen UI</p>
+            <p>Git, GitHub Actions, Docker Compose, React, Vite, Node.js, Hono, FastAPI, SQLite, Vitest, CMake, Qt, Canvas / SVG, saavutettavuus, responsiivinen UI</p>
           </div>
           <div class="skill-row">
             <h3>Elektroniikka ja valmistus</h3>

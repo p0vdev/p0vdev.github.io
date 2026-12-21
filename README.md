@@ -1,6 +1,6 @@
-# p0vdev.github.io – Roope Harjun CV ja portfolio
+# roopeharju.cv – Roope Harjun CV ja portfolio
 
-Verkkosivu: **[p0vdev.github.io](https://p0vdev.github.io)**  
+Verkkosivu: **[roopeharju.cv](https://roopeharju.cv)**  
 Lähdekoodi: [github.com/p0vdev/p0vdev.github.io](https://github.com/p0vdev/p0vdev.github.io)
 
 Oma verkkoportfolio ja CV Roope Harjulle (p0vdev). Sivu on toteutettu HTML:llä, CSS:llä ja JavaScriptillä – ei frameworkkeja, ei build-vaihetta eikä ulkoisia JavaScript-kirjastoja.
@@ -15,13 +15,14 @@ Oma verkkoportfolio ja CV Roope Harjulle (p0vdev). Sivu on toteutettu HTML:llä,
 
 - **Hero** – nimi isolla Hanken Grotesk -otsikolla ja interaktiivinen CornePSP-keymap-arkki. Keymap vaihtaa kerrosta (BASE → ALT → ALT+ → NAV → FN) automaattisesti ja pysähtyy, kun hiiri tai fokus osuu arkille. Kerrospainikkeilla voit selata kerrokset itse.
 - **Profiili** – lyhyt esittely ja tietolista: tämänhetkinen projekti, opinnot, sijainti ja GitHub.
-- **Projektit** – **Ohjelmistoa lähellä rautaa**: CornePSP ja Speden Peli. Projektit esitetään riveinä, joissa kuva ja teksti vuorottelevat.
+- **Projektit** – kaksi ryhmää: **Ohjelmistoa ja tekoälyä**: LocalMesh, sekä **Ohjelmistoa lähellä rautaa**: CornePSP ja Speden Peli. Projektit esitetään riveinä, joissa kuva ja teksti vuorottelevat.
+  - **LocalMesh** – paikallisesti ajettava tekoälyreititin ja agenttialusta: OpenAI- ja Anthropic-yhteensopiva proxy, pysyvä kill switch, SQLite-lokitus, MCP-työkalut ja hyväksyntäpolitiikat, ajastin, muistiinpanot, workspace ja hiekkalaatikko sekä varmuuskopiointi. Kuvituksena on SVG-kaavio arkkitehtuurista.
 - **CornePSP** – oma kärkiprojektiosio:
   - kuvagalleria (OpenSCAD-renderit) ja lightbox
   - signaaliketju: oikea puoli (SAADC + 24 kytkintä) → BLE-split → vasen puoli (keymap + OLED) → tietokone
   - interaktiivinen keymap-tutkija, jossa on CornePSP v2:n viisi kerrosta: BASE, ALT, ALT+, NAV ja FN (49 näppäintä + PSP-tatti)
   - teknisiä yksityiskohtia ZMK-shieldistä, analogitatista, LVGL-OLED-näytöstä ja ruuvittomasta press-fit-kotelosta
-- **Osaaminen** – kielet, sulautetut järjestelmät, ohjelmointi ja työkalut sekä elektroniikka ja valmistus tavallisina riveinä ilman siruja tai kortteja.
+- **Osaaminen** – kielet, sulautetut järjestelmät, tekoäly ja agentit, ohjelmointi ja työkalut sekä elektroniikka ja valmistus tavallisina riveinä ilman siruja tai kortteja.
 - **Vastuslaskuri** – interaktiivinen vastuksen värikoodilaskuri 4, 5 ja 6 raidan vastuksille kahteen suuntaan:
   - **Väreistä arvo:** raitojen määrä valitaan välilehdistä; värit valitaan valikoista tai klikkaamalla raidetta itse vastuksesta (myös Enter ja välilyönti toimivat). Jokaisen valinnan alla kerrotaan, miten se vaikuttaa: esimerkiksi "1. numero: keltainen = 4.", "Punainen kertoo arvon 100-kertaiseksi." tai "Kulta sallii ±5 % poikkeaman."
   - **Arvosta värit:** kirjoita resistanssi (esim. `4,7k`, `4700`, `220R`, `1M`, `4k7`, `R47`) ja valitse raitamäärä. Laskuri valitsee lähimmän värikoodin, piirtää vastuksen ja näyttää värit, arvon, eron pyyntöön sekä laskukaavan. 4 raitaa antaa ±5 % (kulta), 5 ja 6 raitaa ±1 % (ruskea) ja 6 raitaa lisäksi 100 ppm/K:n lämpötilakertoimen.
@@ -44,12 +45,12 @@ Oma verkkoportfolio ja CV Roope Harjulle (p0vdev). Sivu on toteutettu HTML:llä,
 
 ## Kehitys ja päivitys
 
-Sivu on täysin staattinen, joten riittää avata `index.html` selaimessa tai tarjoilla kansio millä tahansa staattisella palvelimella. GitHub Pages julkaisee `main`-haaran automaattisesti.
+Sivu on täysin staattinen, joten riittää avata `index.html` selaimessa tai tarjoilla kansio millä tahansa staattisella palvelimella. GitHub Pages julkaisee `main`-haaran automaattisesti osoitteeseen `roopeharju.cv` (`CNAME`-tiedosto). Sivun canonical- ja Open Graph -osoitteet osoittavat domainiin `https://roopeharju.cv/`.
 
 Hyödyllisiä muokkauskohtia:
 
 - **Värit, fontit ja mitat:** `assets/css/style.css` → `:root`-muuttujat (`--copper`, `--sage`, `--bg`, `--surface`, `--font-display`, `--font-body`, `--font-mono`). Hanken Grotesk ladataan `index.html`:n Google Fonts -linkistä; `--font-mono` on järjestelmän monospace-pino.
-- **Projektirivit ja tekstit:** `index.html` (rivit `.proj`-luokalla).
+- **Projektirivit ja tekstit:** `index.html` (rivit `.proj`-luokalla). LocalMesh-kuvitus on `.mesh-art`-SVG ja sen tyylit ovat `assets/css/style.css` → `.media--mesh` / `.mesh-art`.
 - **CornePSP-keymap:** `assets/js/main.js` → `LAYERS`-olio (BASE, ALT, ALT+, NAV, FN). Jokainen kerros on visualisessa järjestyksessä: kolme ensimmäistä riviä 14 näppäintä (vasen 7 + oikea 7, peilattu puolisko) ja alakerta `{ left, right }` sarakkeisiin 0, 1, 5 ja 6. Vasemmalla järjestys on `Ctrl, Alt, Win, Space` ja oikealla `JOY, Nav, Bksp, Enter` – oikean puolen c6 = `JOY` on siis sisin sarake ja c0 = Enter uloin. Merkinnät:
   - tavallinen näppäin: `"Q"`
   - kerrosnäppäin (kupari): `"^Alt"`, `"^Nav"`, `"^Alt+"`, `"^FN"`

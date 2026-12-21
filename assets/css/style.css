@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Roope Harju – p0vdev.github.io
+   Roope Harju – roopeharju.cv
    Teema: "Grafiitti & kupari" – lämmin grafiitinharmaa pohja, kupari
    pääaksenttina ja hillitty sage sivusävynä. Rakenne on suora ja rauhallinen:
    yksi kirjasinperhe, ohuet viivat ja interaktiiviset osiot ilman koristeita.
@@ -538,6 +538,7 @@ section[id],
   --cat-color: var(--copper);
   margin-top: 56px;
 }
+.proj-group--sage { --cat-color: var(--sage); }
 
 .group-head {
   display: flex;
@@ -714,6 +715,52 @@ section[id],
   fill: #d9d2c5;
   letter-spacing: .07em;
 }
+
+/* --- LocalMesh-kuvitus --- */
+.media--mesh {
+  background: radial-gradient(120% 110% at 76% 0%, #26201b 0%, #1a1613 56%, #14110f 100%);
+}
+.mesh-art { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.mesh-art text {
+  font-family: var(--font-mono);
+  user-select: none;
+  -webkit-user-select: none;
+}
+.mesh-art .mesh-txt {
+  font-size: 9.2px;
+  font-weight: 500;
+  fill: #ece5da;
+  letter-spacing: 0;
+}
+.mesh-art .mesh-txt--label {
+  font-size: 8px;
+  font-weight: 500;
+  fill: rgba(236, 229, 218, .48);
+  letter-spacing: .14em;
+}
+.mesh-art .mesh-txt--title {
+  font-size: 10.5px;
+  font-weight: 700;
+  fill: #f5eee4;
+  letter-spacing: .07em;
+}
+.mesh-art .mesh-txt--strong {
+  font-size: 8.8px;
+  font-weight: 700;
+  letter-spacing: .06em;
+}
+.mesh-art .mesh-txt--chip {
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: .03em;
+}
+.mesh-art .mesh-txt--tiny {
+  font-size: 7px;
+  font-weight: 500;
+  fill: rgba(236, 229, 218, .5);
+}
+.mesh-art .mesh-txt--accent { fill: #e8ab7f; }
+.mesh-art .mesh-txt--sage { fill: #b9d0c4; }
 
 .proj-note {
   margin-top: 28px;
