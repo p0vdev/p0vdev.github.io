@@ -52,7 +52,7 @@ Sivu on täysin staattinen, joten riittää avata `index.html` selaimessa tai ta
 Hyödyllisiä muokkauskohtia:
 
 - **Värit, fontit ja mitat:** `assets/css/style.css` → `:root`-muuttujat (`--copper`, `--sage`, `--bg`, `--surface`, `--font-display`, `--font-body`, `--font-mono`). Hanken Grotesk ladataan `index.html`:n Google Fonts -linkistä; `--font-mono` on järjestelmän monospace-pino.
-- **Projektirivit ja tekstit:** `index.html` (rivit `.proj`-luokalla). LocalMesh-kuvitus on `.mesh-art`-SVG ja sen tyylit ovat `assets/css/style.css` → `.media--mesh` / `.mesh-art`. LTE:MC:n kuva on `assets/img/ltemc-unmade.jpg` ja sen tyylit `assets/css/style.css` → `.media--ltemc`.
+- **Projektirivit ja tekstit:** `index.html` (rivit `.proj`-luokalla). LocalMesh-kuvitus on `.mesh-art`-SVG ja sen tyylit ovat `assets/css/style.css` → `.media--mesh` / `.mesh-art`. LTE:MC:n kuva on `assets/img/ltemc-unmade.jpg` (pelin loppuruutu, reunat häivytetty taustaan) ja sen tyylit `assets/css/style.css` → `.media--ltemc`.
 - **CornePSP-keymap:** `assets/js/main.js` → `LAYERS`-olio (BASE, ALT, ALT+, NAV, FN). Jokainen kerros on visualisessa järjestyksessä: kolme ensimmäistä riviä 14 näppäintä (vasen 7 + oikea 7, peilattu puolisko) ja alakerta `{ left, right }` sarakkeisiin 0, 1, 5 ja 6. Vasemmalla järjestys on `Ctrl, Alt, Win, Space` ja oikealla `JOY, Nav, Bksp, Enter` – oikean puolen c6 = `JOY` on siis sisin sarake ja c0 = Enter uloin. Merkinnät:
   - tavallinen näppäin: `"Q"`
   - kerrosnäppäin (kupari): `"^Alt"`, `"^Nav"`, `"^Alt+"`, `"^FN"`

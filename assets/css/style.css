@@ -693,7 +693,10 @@ section[id],
 }
 
 /* --- LTE:MC-kuvitus --- */
-.media--ltemc { background: #100d14; }
+.media--ltemc {
+  background: transparent;
+  border-color: transparent;
+}
 .media--ltemc img {
   position: absolute;
   inset: 0;
@@ -701,7 +704,7 @@ section[id],
   object-fit: cover;
   transition: transform .5s var(--ease);
 }
-.proj:hover .media--ltemc img { transform: scale(1.025); }
+.proj:hover .media--ltemc img { transform: scale(1.02); }
 
 /* --- Speden Peli -kuvitus --- */
 .media--speden {
