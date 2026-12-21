@@ -4,22 +4,64 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Roope Harju – CV ja portfolio</title>
+  <meta name="color-scheme" content="dark">
   <meta name="description" content="Roope Harjun CV ja portfolio: projektit, Learn to Exist: MC -Minecraft-modi, CornePSP-näppäimistö, LocalMesh-tekoälyreititin, osaaminen ja vastuslaskuri.">
   <meta name="author" content="Roope Harju">
   <meta name="theme-color" content="#171513">
+  <meta property="og:site_name" content="Roope Harju – CV ja portfolio">
   <meta property="og:title" content="Roope Harju – CV ja portfolio">
   <meta property="og:description" content="Roope Harjun projektit ja CV: Learn to Exist: MC, CornePSP, LocalMesh, Speden Peli ja vastuslaskuri.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://roopeharju.cv/">
   <meta property="og:image" content="https://roopeharju.cv/assets/img/corne-eye.png">
+  <meta property="og:image:width" content="1400">
+  <meta property="og:image:height" content="772">
+  <meta property="og:image:alt" content="Leikkauskuva CornePSP-näppäimistön molemmista puoliskoista: akut, nice!nano-ohjaimet, OLEDit ja PSP-tatti.">
   <meta property="og:locale" content="fi_FI">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Roope Harju – CV ja portfolio">
+  <meta name="twitter:description" content="Roope Harjun projektit ja CV: Learn to Exist: MC, CornePSP, LocalMesh, Speden Peli ja vastuslaskuri.">
+  <meta name="twitter:image" content="https://roopeharju.cv/assets/img/corne-eye.png">
+  <meta name="twitter:image:alt" content="Leikkauskuva CornePSP-näppäimistön molemmista puoliskoista.">
   <link rel="canonical" href="https://roopeharju.cv/">
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/fonts/hanken-grotesk-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ProfilePage",
+        "@id": "https://roopeharju.cv/#page",
+        "url": "https://roopeharju.cv/",
+        "name": "Roope Harju – CV ja portfolio",
+        "inLanguage": "fi-FI",
+        "mainEntity": { "@id": "https://roopeharju.cv/#person" }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://roopeharju.cv/#person",
+        "name": "Roope Harju",
+        "alternateName": "p0vdev",
+        "url": "https://roopeharju.cv/",
+        "image": "https://roopeharju.cv/assets/img/corne-eye.png",
+        "email": "mailto:roopeanteroharju@gmail.com",
+        "jobTitle": "Tieto- ja viestintätekniikan opiskelija",
+        "description": "Tieto- ja viestintätekniikan opiskelija, joka rakentaa verkkosivuja, pelejä ja sulautettua ohjelmistoa.",
+        "knowsAbout": [
+          "Ohjelmistokehitys",
+          "Sulautetut järjestelmät",
+          "Tekoälytyökalut",
+          "Minecraft-modaus",
+          "Elektroniikka",
+          "3D-tulostus"
+        ],
+        "sameAs": ["https://github.com/p0vdev"]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Siirry sisältöön</a>
@@ -53,7 +95,7 @@
       </nav>
 
       <div class="header__actions">
-        <a class="icon-btn" href="https://github.com/p0vdev" target="_blank" rel="noopener noreferrer" aria-label="GitHub-profiili: p0vdev">
+        <a class="icon-btn" href="https://github.com/p0vdev" target="_blank" rel="me noopener noreferrer" aria-label="GitHub-profiili: p0vdev">
           <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
         </a>
         <a class="btn btn--primary btn--sm header__cta" href="#yhteystiedot">Ota yhteyttä</a>
@@ -63,21 +105,21 @@
       </div>
     </div>
 
-    <div class="mobile-menu" id="mobileMenu" hidden>
-      <a href="#profiili">Profiili <span aria-hidden="true">→</span></a>
-      <a href="#projektit">Projektit <span aria-hidden="true">→</span></a>
-      <a href="#cornepsp">CornePSP <span aria-hidden="true">→</span></a>
-      <a href="#osaaminen">Osaaminen <span aria-hidden="true">→</span></a>
-      <a href="#laskuri">Vastuslaskuri <span aria-hidden="true">→</span></a>
+    <nav class="mobile-menu" id="mobileMenu" aria-label="Mobiilivalikko" hidden>
+      <a href="#profiili" data-nav="profiili">Profiili <span aria-hidden="true">→</span></a>
+      <a href="#projektit" data-nav="projektit">Projektit <span aria-hidden="true">→</span></a>
+      <a href="#cornepsp" data-nav="cornepsp">CornePSP <span aria-hidden="true">→</span></a>
+      <a href="#osaaminen" data-nav="osaaminen">Osaaminen <span aria-hidden="true">→</span></a>
+      <a href="#laskuri" data-nav="laskuri">Vastuslaskuri <span aria-hidden="true">→</span></a>
       <a href="#yhteystiedot">Yhteystiedot <span aria-hidden="true">→</span></a>
       <div class="mobile-menu__foot">
         <a class="btn btn--primary" href="#yhteystiedot">Ota yhteyttä</a>
-        <a class="btn btn--ghost" href="https://github.com/p0vdev" target="_blank" rel="noopener noreferrer">
+        <a class="btn btn--ghost" href="https://github.com/p0vdev" target="_blank" rel="me noopener noreferrer">
           <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
           GitHub
         </a>
       </div>
-    </div>
+    </nav>
   </header>
 
   <main id="main">
@@ -103,15 +145,22 @@
               <span class="keymap-sheet__meta">49 näppäintä · 2 × nice!nano v2 · ZMK</span>
             </div>
             <div class="keymap-sheet__body" id="heroKeyboard">
-              <noscript><img src="assets/img/corne-solid.png" alt="CornePSP-näppäimistö" style="width:100%;height:auto;display:block;"></noscript>
+              <noscript><img src="assets/img/corne-solid.webp" alt="CornePSP-näppäimistö" width="1287" height="469" style="width:100%;height:auto;display:block;"></noscript>
             </div>
             <div class="keymap-sheet__foot">
-              <div class="kb-pills" id="heroLayers" role="group" aria-label="CornePSP:n kerrokset">
-                <button class="kb-pill is-active" type="button" data-layer="base" aria-pressed="true">BASE</button>
-                <button class="kb-pill" type="button" data-layer="alt" aria-pressed="false">ALT</button>
-                <button class="kb-pill" type="button" data-layer="altplus" aria-pressed="false">ALT+</button>
-                <button class="kb-pill" type="button" data-layer="nav" aria-pressed="false">NAV</button>
-                <button class="kb-pill" type="button" data-layer="fn" aria-pressed="false">FN</button>
+              <div class="kb-controls">
+                <div class="kb-pills" id="heroLayers" role="group" aria-label="CornePSP:n kerrokset">
+                  <button class="kb-pill is-active" type="button" data-layer="base" aria-pressed="true">BASE</button>
+                  <button class="kb-pill" type="button" data-layer="alt" aria-pressed="false">ALT</button>
+                  <button class="kb-pill" type="button" data-layer="altplus" aria-pressed="false">ALT+</button>
+                  <button class="kb-pill" type="button" data-layer="nav" aria-pressed="false">NAV</button>
+                  <button class="kb-pill" type="button" data-layer="fn" aria-pressed="false">FN</button>
+                </div>
+                <button class="kb-pause" id="heroPause" type="button" aria-pressed="false" aria-label="Pysäytä keymapin automaattinen vaihto" hidden>
+                  <svg class="kb-pause__icon kb-pause__icon--pause" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.2 2.2v7.6M8.8 2.2v7.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                  <svg class="kb-pause__icon kb-pause__icon--play" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.4 2.2L9.6 6l-6.2 3.8z" fill="currentColor"/></svg>
+                  <span id="heroPauseLabel">Pysäytä</span>
+                </button>
               </div>
               <span class="kb-mode" id="heroJoy">
                 <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="8" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="8" r="1.4" fill="currentColor"/><path d="M4 16.5c1.5-1.6 3.6-2.4 6-2.4s4.5.8 6 2.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
@@ -149,7 +198,7 @@
               </div>
               <div class="facts__row">
                 <dt>GitHub</dt>
-                <dd><a href="https://github.com/p0vdev" target="_blank" rel="noopener noreferrer">@p0vdev <span aria-hidden="true">↗</span></a></dd>
+                <dd><a href="https://github.com/p0vdev" target="_blank" rel="me noopener noreferrer">@p0vdev <span aria-hidden="true">↗</span></a></dd>
               </div>
             </dl>
           </aside>
@@ -373,7 +422,7 @@
             <!-- Learn to Exist: MC -->
             <article class="proj" id="ltemc">
               <div class="proj__media media--ltemc">
-                <img src="assets/img/ltemc-unmade.jpg" alt="Learn to Exist: MC -modin loppuruutu: valtava silmä ja lonkeroita tummalla tähtitaivaalla, tekstinä ”The Unmade is unmade. You exist.”" loading="lazy" width="1280" height="800">
+                <img src="assets/img/ltemc-unmade.jpg" alt="Learn to Exist: MC -modin loppuruutu: valtava silmä ja lonkeroita tummalla tähtitaivaalla, tekstinä ”The Unmade is unmade. You exist.”" loading="lazy" decoding="async" width="1280" height="800">
               </div>
               <div class="proj__body">
                 <h3 class="proj__title">Learn to Exist: MC <small>(LTE:MC)</small></h3>
@@ -405,7 +454,7 @@
             <!-- CornePSP -->
             <article class="proj">
               <div class="proj__media media--render">
-                <img src="assets/img/corne-solid.png" alt="CornePSP v2 -näppäimistön kaksi puoliskoa edestä: 49 kytkintä, OLED-ikkunat ja PSP-tatti oikealla." loading="lazy" width="1287" height="469">
+                <img src="assets/img/corne-solid.webp" alt="CornePSP v2 -näppäimistön kaksi puoliskoa edestä: 49 kytkintä, OLED-ikkunat ja PSP-tatti oikealla." loading="lazy" decoding="async" width="1287" height="469">
               </div>
               <div class="proj__body">
                 <h3 class="proj__title">CornePSP</h3>
@@ -547,7 +596,7 @@
             <!-- Galleria -->
             <div class="gallery">
               <button class="gallery__main" id="galleryMain" type="button" aria-label="Avaa kuva isompana">
-                <img id="galleryImg" src="assets/img/corne-eye.png" alt="Leikkauskuva CornePSP-näppäimistön molemmista puoliskoista: akut, nice!nano-ohjaimet, OLEDit ja PSP-tatti." width="1400" height="772">
+                <img id="galleryImg" src="assets/img/corne-eye.webp" alt="Leikkauskuva CornePSP-näppäimistön molemmista puoliskoista: akut, nice!nano-ohjaimet, OLEDit ja PSP-tatti." loading="lazy" decoding="async" width="1400" height="772">
                 <span class="gallery__zoom" aria-hidden="true">
                   <svg viewBox="0 0 20 20"><path d="M12 3h5v5M8 17H3v-5M17 3l-6 6M3 17l6-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </span>
@@ -555,19 +604,19 @@
               <p class="gallery__caption" id="galleryCaption"><span class="gallery__count">1 / 5</span> Molempien puoliskojen sisus: LiPo-akut, nice!nano v2 -ohjaimet, OLEDit ja PSP-tatti.</p>
               <div class="gallery__thumbs" id="galleryThumbs" role="group" aria-label="CornePSP-kuvat">
                 <button class="gallery__thumb is-active" type="button" data-index="0" aria-label="Näytä kuva 1: leikkauskuva" aria-current="true">
-                  <img src="assets/img/corne-eye.png" alt="" loading="lazy" width="1400" height="772">
+                  <img src="assets/img/corne-eye.webp" alt="" loading="lazy" decoding="async" width="1400" height="772">
                 </button>
                 <button class="gallery__thumb" type="button" data-index="1" aria-label="Näytä kuva 2: valmis kokonaisuus" aria-current="false">
-                  <img src="assets/img/corne-solid.png" alt="" loading="lazy" width="1287" height="469">
+                  <img src="assets/img/corne-solid.webp" alt="" loading="lazy" decoding="async" width="1287" height="469">
                 </button>
                 <button class="gallery__thumb" type="button" data-index="2" aria-label="Näytä kuva 3: kotelo ylhäältä leikattuna" aria-current="false">
-                  <img src="assets/img/corne-cutaway.png" alt="" loading="lazy" width="1287" height="469">
+                  <img src="assets/img/corne-cutaway.webp" alt="" loading="lazy" decoding="async" width="1287" height="469">
                 </button>
                 <button class="gallery__thumb" type="button" data-index="3" aria-label="Näytä kuva 4: OLED-näyttö lähikuvassa" aria-current="false">
-                  <img src="assets/img/corne-oled.png" alt="" loading="lazy" width="1200" height="790">
+                  <img src="assets/img/corne-oled.webp" alt="" loading="lazy" decoding="async" width="1200" height="790">
                 </button>
                 <button class="gallery__thumb" type="button" data-index="4" aria-label="Näytä kuva 5: oikea puolisko leikattuna" aria-current="false">
-                  <img src="assets/img/corne-joystick.png" alt="" loading="lazy" width="1100" height="750">
+                  <img src="assets/img/corne-joystick.webp" alt="" loading="lazy" decoding="async" width="1100" height="750">
                 </button>
               </div>
             </div>
@@ -640,7 +689,7 @@
 
             <div class="keymap__stage" id="kmPanel" role="tabpanel" aria-labelledby="tab-base">
               <div id="explorerKeyboard">
-                <noscript><img src="assets/img/corne-solid.png" alt="CornePSP-näppäimistö" style="width:100%;height:auto;display:block;"></noscript>
+                <noscript><img src="assets/img/corne-solid.webp" alt="CornePSP-näppäimistö" width="1287" height="469" style="width:100%;height:auto;display:block;"></noscript>
               </div>
               <div class="keymap__status">
                 <p class="keymap__desc" id="kmDesc" aria-live="polite">Peruskirjoitus suomalaisella SFS-5966-asettelulla. Oikea puoli on peilikuva vasemmasta, ja PSP-tatti liikuttaa osoitinta.</p>
@@ -835,11 +884,16 @@
               <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="7" width="9.5" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M13 4.5H5.5A1.5 1.5 0 0 0 4 6v7.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
               <span id="copyEmailLabel">Kopioi osoite</span>
             </button>
-            <a class="btn btn--ghost btn--lg" href="https://github.com/p0vdev" target="_blank" rel="noopener noreferrer">
+            <button class="btn btn--ghost btn--lg" type="button" id="printCv">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 7V3.5h8V7M6 14.5H4.5A1.5 1.5 0 0 1 3 13V9.5A1.5 1.5 0 0 1 4.5 8h11A1.5 1.5 0 0 1 17 9.5V13a1.5 1.5 0 0 1-1.5 1.5H14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="6" y="12" width="8" height="4.5" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+              Tallenna PDF
+            </button>
+            <a class="btn btn--ghost btn--lg" href="https://github.com/p0vdev" target="_blank" rel="me noopener noreferrer">
               <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
               GitHub: p0vdev
             </a>
           </div>
+          <p class="print-contact">roopeanteroharju@gmail.com · <a href="https://github.com/p0vdev">github.com/p0vdev</a> · <a href="https://roopeharju.cv/">roopeharju.cv</a></p>
           <span class="sr-only" id="copyStatus" aria-live="polite"></span>
         </div>
       </div>
@@ -869,7 +923,8 @@
         <a href="#osaaminen">Osaaminen</a>
         <a href="#laskuri">Vastuslaskuri</a>
         <a href="#yhteystiedot">Yhteystiedot</a>
-        <a href="https://github.com/p0vdev" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/p0vdev" target="_blank" rel="me noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+        <a href="#alku">Takaisin alkuun <span aria-hidden="true">↑</span></a>
       </nav>
     </div>
   </footer>

@@ -234,11 +234,15 @@
   if (heroKb) {
     var heroPills = $$('.kb-pill', $('#heroLayers'));
     var heroJoy = $('#heroJoy');
+    var heroPause = $('#heroPause');
+    var heroPauseLabel = $('#heroPauseLabel');
     var heroOrder = ['base', 'alt', 'altplus', 'nav', 'fn'];
     var heroWindow = $('#heroWindow');
     var heroLayer = 'base';
     var heroUser = false;
     var heroHover = false;
+    var heroPaused = false;
+    var heroVisible = true;
     var heroTimer = null;
 
     var setHeroLayer = function (key, animate) {
@@ -256,9 +260,17 @@
     setHeroLayer('base', false);
 
     var advanceHero = function () {
-      if (heroUser || heroHover || doc.hidden) return;
+      if (heroUser || heroPaused || heroHover || !heroVisible || doc.hidden) return;
       var idx = heroOrder.indexOf(heroLayer);
       setHeroLayer(heroOrder[(idx + 1) % heroOrder.length], true);
+    };
+
+    var updateHeroPause = function () {
+      if (!heroPause) return;
+      heroPause.hidden = heroUser || !heroTimer;
+      heroPause.setAttribute('aria-pressed', heroPaused ? 'true' : 'false');
+      heroPause.setAttribute('aria-label', heroPaused ? 'Jatka keymapin automaattista vaihtoa' : 'Pysäytä keymapin automaattinen vaihto');
+      if (heroPauseLabel) heroPauseLabel.textContent = heroPaused ? 'Jatka' : 'Pysäytä';
     };
 
     if (!reduceMotion && window.setInterval) {
@@ -268,13 +280,26 @@
         heroWindow.addEventListener('mouseleave', function () { heroHover = false; });
         heroWindow.addEventListener('focusin', function () { heroHover = true; });
         heroWindow.addEventListener('focusout', function () { heroHover = false; });
+        if ('IntersectionObserver' in window) {
+          new IntersectionObserver(function (entries) {
+            heroVisible = entries[0] ? entries[0].isIntersecting : true;
+          }, { threshold: 0.05 }).observe(heroWindow);
+        }
       }
+      if (heroPause) {
+        heroPause.addEventListener('click', function () {
+          heroPaused = !heroPaused;
+          updateHeroPause();
+        });
+      }
+      updateHeroPause();
     }
 
     heroPills.forEach(function (p) {
       p.addEventListener('click', function () {
         heroUser = true;
         if (heroTimer) { window.clearInterval(heroTimer); heroTimer = null; }
+        updateHeroPause();
         setHeroLayer(p.getAttribute('data-layer'), true);
       });
     });
@@ -333,8 +358,9 @@
      2. Header ja aktiivinen valikkokohta
      ====================================================================== */
   var header = $('#header');
-  var navLinks = $$('.nav a[data-nav]');
+  var navLinks = $$('.nav a[data-nav], .mobile-menu a[data-nav]');
   var navSections = navLinks.map(function (a) { return doc.getElementById(a.getAttribute('data-nav')); }).filter(Boolean);
+  navSections = navSections.filter(function (sec, idx, arr) { return arr.indexOf(sec) === idx; });
 
   var updateScrollUI = function () {
     var y = window.pageYOffset || doc.documentElement.scrollTop || 0;
@@ -349,7 +375,10 @@
     var contactLine = Math.max(line, window.innerHeight * 0.65);
     if (contactSection && (contactSection.getBoundingClientRect().top <= contactLine || atBottom)) active = '';
     navLinks.forEach(function (a) {
-      a.classList.toggle('is-active', a.getAttribute('data-nav') === active);
+      var on = a.getAttribute('data-nav') === active;
+      a.classList.toggle('is-active', on);
+      if (on) a.setAttribute('aria-current', 'location');
+      else a.removeAttribute('aria-current');
     });
   };
 
@@ -363,30 +392,38 @@
      ====================================================================== */
   var navToggle = $('#navToggle');
   var mobileMenu = $('#mobileMenu');
+  var pageRegions = [doc.getElementById('main'), doc.querySelector('.footer')].filter(Boolean);
 
-  var closeMenu = function () {
+  var setMenuState = function (open, refocus) {
     if (!navToggle || !mobileMenu) return;
-    navToggle.setAttribute('aria-expanded', 'false');
-    navToggle.setAttribute('aria-label', 'Avaa valikko');
-    mobileMenu.hidden = true;
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.setAttribute('aria-label', open ? 'Sulje valikko' : 'Avaa valikko');
+    mobileMenu.hidden = !open;
+    doc.documentElement.classList.toggle('menu-open', open);
+    pageRegions.forEach(function (el) { el.inert = open; });
+    if (!open && refocus) navToggle.focus();
   };
+
+  var closeMenu = function (refocus) { setMenuState(false, refocus); };
 
   if (navToggle && mobileMenu) {
     navToggle.addEventListener('click', function () {
       var open = navToggle.getAttribute('aria-expanded') === 'true';
-      navToggle.setAttribute('aria-expanded', open ? 'false' : 'true');
-      navToggle.setAttribute('aria-label', open ? 'Avaa valikko' : 'Sulje valikko');
-      mobileMenu.hidden = open;
+      setMenuState(!open, false);
     });
-    $$('a', mobileMenu).forEach(function (a) { a.addEventListener('click', closeMenu); });
+    $$('a', mobileMenu).forEach(function (a) {
+      a.addEventListener('click', function () { closeMenu(false); });
+    });
     doc.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && !mobileMenu.hidden) {
-        closeMenu();
-        navToggle.focus();
-      }
+      if (e.key === 'Escape' && !mobileMenu.hidden) closeMenu(true);
+    });
+    doc.addEventListener('click', function (e) {
+      if (mobileMenu.hidden) return;
+      if (mobileMenu.contains(e.target) || navToggle.contains(e.target)) return;
+      closeMenu(true);
     });
     window.addEventListener('resize', function () {
-      if (window.innerWidth > 980) closeMenu();
+      if (window.innerWidth > 980 && !mobileMenu.hidden) closeMenu(false);
     });
   }
 
@@ -395,27 +432,27 @@
      ====================================================================== */
   var GALLERY = [
     {
-      src: 'assets/img/corne-eye.png',
+      src: 'assets/img/corne-eye.webp',
       alt: 'Leikkauskuva CornePSP-näppäimistön molemmista puoliskoista: akut, nice!nano-ohjaimet, OLEDit ja PSP-tatti.',
       cap: 'Molempien puoliskojen sisus: LiPo-akut, nice!nano v2 -ohjaimet, OLEDit ja PSP-tatti.'
     },
     {
-      src: 'assets/img/corne-solid.png',
+      src: 'assets/img/corne-solid.webp',
       alt: 'CornePSP v2 valmiina kokonaisuutena: kaksi puoliskoa, OLED-ikkunat ja PSP-tatti oikealla.',
       cap: 'Valmis kokonaisuus: 49 kytkintä, OLED-ikkunat ja PSP-tatti oikealla.'
     },
     {
-      src: 'assets/img/corne-cutaway.png',
+      src: 'assets/img/corne-cutaway.webp',
       alt: 'CornePSP-kotelo ylhäältä leikattuna: oranssit LiPo-akut ja keskituet näkyvissä.',
       cap: 'Kotelo ylhäältä: 2000 mAh LiPo -akkujen taskut, keskituet ja snap-fit-kiinnitys.'
     },
     {
-      src: 'assets/img/corne-oled.png',
+      src: 'assets/img/corne-oled.webp',
       alt: 'Lähikuva CornePSP:n 0,96 tuuman OLED-näytöstä ja kotelon muotoillusta ikkunasta.',
       cap: '0,96″ SSD1306-OLED 22,5° kallistetussa ikkunassa.'
     },
     {
-      src: 'assets/img/corne-joystick.png',
+      src: 'assets/img/corne-joystick.webp',
       alt: 'Oikean puolen leikkauskuva: PSP-1000-tatti (violetti), 2000 mAh LiPo -akku (oranssi), OLED ja nice!nano v2.',
       cap: 'Oikea puolisko leikattuna: PSP-1000-tatti, 2000 mAh LiPo -akku, OLED ja nice!nano v2. Tämä puoli lukee tatin SAADC:llä ja lähettää liikkeen BLE:n yli.'
     }
@@ -445,7 +482,7 @@
       if (lbCount) lbCount.textContent = (current + 1) + ' / ' + GALLERY.length;
     };
 
-    var setCurrent = function (index) {
+    var applyCurrent = function (index) {
       current = ((index % GALLERY.length) + GALLERY.length) % GALLERY.length;
       var item = GALLERY[current];
       mainImg.src = item.src;
@@ -458,6 +495,16 @@
         t.setAttribute('aria-current', on ? 'true' : 'false');
       });
       if (dlg.open) renderLightbox();
+    };
+
+    var setCurrent = function (index) {
+      var next = ((index % GALLERY.length) + GALLERY.length) % GALLERY.length;
+      if (next === current) return;
+      if (doc.startViewTransition && !reduceMotion) {
+        doc.startViewTransition(function () { applyCurrent(next); });
+      } else {
+        applyCurrent(next);
+      }
     };
 
     var openLightbox = function () {
@@ -550,6 +597,14 @@
         }, 2400);
       });
     });
+  }
+
+  /* ======================================================================
+     5b. CV:n tulostus / PDF
+     ====================================================================== */
+  var printBtn = $('#printCv');
+  if (printBtn) {
+    printBtn.addEventListener('click', function () { window.print(); });
   }
 
   /* ======================================================================
