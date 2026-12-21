@@ -15,8 +15,9 @@ Oma verkkoportfolio ja CV Roope Harjulle (p0vdev). Sivu on toteutettu HTML:llä,
 
 - **Hero** – nimi isolla Hanken Grotesk -otsikolla ja interaktiivinen CornePSP-keymap-arkki. Keymap vaihtaa kerrosta (BASE → ALT → ALT+ → NAV → FN) automaattisesti ja pysähtyy, kun hiiri tai fokus osuu arkille. Kerrospainikkeilla voit selata kerrokset itse.
 - **Profiili** – lyhyt esittely ja tietolista: tämänhetkinen projekti, opinnot, sijainti ja GitHub.
-- **Projektit** – kaksi ryhmää: **Ohjelmistoa ja tekoälyä**: LocalMesh, sekä **Ohjelmistoa lähellä rautaa**: CornePSP ja Speden Peli. Projektit esitetään riveinä, joissa kuva ja teksti vuorottelevat.
+- **Projektit** – kolme ryhmää: **Ohjelmistoa ja tekoälyä**: LocalMesh, **Pelit ja modit**: LTE:MC sekä **Ohjelmistoa lähellä rautaa**: CornePSP ja Speden Peli. Projektit esitetään riveinä, joissa kuva ja teksti vuorottelevat.
   - **LocalMesh** – paikallisesti ajettava tekoälyreititin ja agenttialusta: OpenAI- ja Anthropic-yhteensopiva proxy, pysyvä kill switch, SQLite-lokitus, MCP-työkalut ja hyväksyntäpolitiikat, ajastin, muistiinpanot, workspace ja hiekkalaatikko sekä varmuuskopiointi. Kuvituksena on SVG-kaavio arkkitehtuurista.
+  - **Learn to Exist: MC (LTE:MC)** – oma selviytymis- ja etenemismodi Minecraftille (Fabric, Minecraft 26.4): sokeana ja kuurona ryömivästä alusta aistien, liikkuvuuden ja 24 solmun Polut-puun kautta elävään ekosysteemiin (44 omaa mobia, niistä 6 pomoa, ja 5 omaa biomia), Kytkentäpenkki, Kulkijan keskustelu- ja kauppasivu sekä kolmivaiheinen The Unmade -loppupomo. Kuvituksena on pelin oma loppuruutu (`assets/img/ltemc-unmade.jpg`).
 - **CornePSP** – oma kärkiprojektiosio:
   - kuvagalleria (OpenSCAD-renderit) ja lightbox
   - signaaliketju: oikea puoli (SAADC + 24 kytkintä) → BLE-split → vasen puoli (keymap + OLED) → tietokone
@@ -40,7 +41,8 @@ Oma verkkoportfolio ja CV Roope Harjulle (p0vdev). Sivu on toteutettu HTML:llä,
 │   ├── js/main.js                 # Navigaatio, keymap-renderöijä, galleria, lightbox, kopiointi, vastuslaskuri
 │   └── img/
 │       ├── favicon.svg            # Split-näppäimistön logo
-│       └── corne-*.png            # CornePSP v2 -renderit (OpenSCAD)
+│       ├── corne-*.png            # CornePSP v2 -renderit (OpenSCAD)
+│       └── ltemc-unmade.jpg       # Learn to Exist: MC -modin loppuruutu
 ```
 
 ## Kehitys ja päivitys
@@ -50,7 +52,7 @@ Sivu on täysin staattinen, joten riittää avata `index.html` selaimessa tai ta
 Hyödyllisiä muokkauskohtia:
 
 - **Värit, fontit ja mitat:** `assets/css/style.css` → `:root`-muuttujat (`--copper`, `--sage`, `--bg`, `--surface`, `--font-display`, `--font-body`, `--font-mono`). Hanken Grotesk ladataan `index.html`:n Google Fonts -linkistä; `--font-mono` on järjestelmän monospace-pino.
-- **Projektirivit ja tekstit:** `index.html` (rivit `.proj`-luokalla). LocalMesh-kuvitus on `.mesh-art`-SVG ja sen tyylit ovat `assets/css/style.css` → `.media--mesh` / `.mesh-art`.
+- **Projektirivit ja tekstit:** `index.html` (rivit `.proj`-luokalla). LocalMesh-kuvitus on `.mesh-art`-SVG ja sen tyylit ovat `assets/css/style.css` → `.media--mesh` / `.mesh-art`. LTE:MC:n kuva on `assets/img/ltemc-unmade.jpg` ja sen tyylit `assets/css/style.css` → `.media--ltemc`.
 - **CornePSP-keymap:** `assets/js/main.js` → `LAYERS`-olio (BASE, ALT, ALT+, NAV, FN). Jokainen kerros on visualisessa järjestyksessä: kolme ensimmäistä riviä 14 näppäintä (vasen 7 + oikea 7, peilattu puolisko) ja alakerta `{ left, right }` sarakkeisiin 0, 1, 5 ja 6. Vasemmalla järjestys on `Ctrl, Alt, Win, Space` ja oikealla `JOY, Nav, Bksp, Enter` – oikean puolen c6 = `JOY` on siis sisin sarake ja c0 = Enter uloin. Merkinnät:
   - tavallinen näppäin: `"Q"`
   - kerrosnäppäin (kupari): `"^Alt"`, `"^Nav"`, `"^Alt+"`, `"^FN"`
