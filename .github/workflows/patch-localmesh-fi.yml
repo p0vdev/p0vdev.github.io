@@ -14,6 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Apply LocalMesh copy fixes
+        shell: python3 {0}
         run: |
           import pathlib
           import sys
